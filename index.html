@@ -1,18 +1,124 @@
-Hatim Meal - Gizlilik Politikası
-Son Güncelleme: 31 Ekim 2026
-1. Giriş Hatim Meal ekibi olarak kullanıcılarımızın gizliliğine ve verilerinin güvenliğine büyük önem veriyoruz. Bu gizlilik politikası, uygulamamızın hangi verileri topladığını ve nasıl kullanıldığını açıklar. 
-2. Toplanan Veriler Uygulamamız, lisans yönetimi ve kullanıcı senkronizasyonu sağlamak amacıyla aşağıdaki verileri toplamaktadır: 
-E-posta Adresi ve Ad Soyad Bilgisi: Google Giriş (Google Sign-In) üzerinden kullanıcıyı tanımak ve lisans haklarını korumak amacıyla e-posta adresiniz sunucularımıza kaydedilir. Ad ve Soyad bilgisini Lisans Ödeme yapan kullanıcıları teyit etmek amaçlı kullanılır ardından bu bilgiler belirli aralıklarla silinir.
-Cihaz Bilgileri: Uygulama içi ayarların (yazı boyutu, tema seçimi, okuma kaldığı yer) cihazınızda saklanması amacıyla yerel hafıza (SharedPreferences/Database) kullanılır.
- Konum Verileri: (Yaklaşık Konum): Namaz vakitlerini bulunduğunuz coğrafi bölgeye göre doğru bir şekilde hesaplayabilmek için cihazınızın konum verilerine (yalnızca uygulama açıkken) erişim talep edilir. 
-3.. Verilerin Kullanımı ve İşlenmesi 
-Toplanan e-posta adresleri sadece lisans doğrulama işlemi için kullanılır.
-Verileriniz asla üçüncü taraflarla paylaşılmaz veya reklam amaçlı kullanılmaz.
-Uygulamamız tamamen reklamsızdır ve lisans alınarak kullanılmalıdır.
- Konum Verisi İşlenmesi: Konum verileriniz sadece cihazınızda anlık olarak (namaz vakitleri hesaplanırken) işlenir. Arka planda takip yapılmaz, sunucularımıza kaydedilmez ve üçüncü şahıslara aktarılmaz. Kullanıcı dilediği zaman cihaz ayarlarından konum iznini geri çekebilir. 
-4. Foreground Service (Arka Plan Hizmeti) Uygulamamız, Kur'an-ı Kerim ses dosyalarını oynatmak için mediaPlayback türünde bir ön plan hizmeti kullanır. Bu hizmet, kullanıcı ekranı kapattığında sesin kesilmemesini sağlar ve kullanıcıya bildirim paneli üzerinden kontrol imkanı sunar. Uygulamamıza Bildirim izni vermeniz bu yüzden gereklidir.
-5. Veri Güvenliği Kullanıcı verileri, yetkisiz erişimi engellemek amacıyla güvenli sunucularda (Google altyapısı) mühürlenmiş şekilde saklanmaktadır.
-6. İletişim Gizlilik politikamız hakkında sorularınız için bizimle “gunerwithshop@gmail.com” üzerinden iletişime geçebilirsiniz. Geri bildirimlerinizi bekleriz. Kuran ile kalın.
-OKU YARADAN RABBİNİN ADIYLA / ALAK SURESİ - AYET: 1
-Geliştirici: Abdulkadir GÜNER
-Konum: Türkiye
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hatim Meal - Gizlilik Politikası</title>
+
+  <meta name="google-site-verification" content="sfG-9ERENWfMuoB3va9Tzy-d9YWuy2DzqBYGCBV6sMY" />
+
+  <style>
+    body {
+      background-color: #f0f2f5;
+      color: #1f2937;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.7;
+      margin: 0;
+      padding: 24px 16px;
+    }
+    .sayfa {
+      max-width: 800px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      padding: 48px 56px;
+      border-radius: 8px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      font-size: 26px;
+      color: #111827;
+      margin-top: 0;
+      margin-bottom: 8px;
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 12px;
+    }
+    .guncelleme {
+      color: #6b7280;
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+    h2 {
+      font-size: 18px;
+      color: #111827;
+      margin-top: 26px;
+      margin-bottom: 10px;
+    }
+    p {
+      margin-top: 0;
+      margin-bottom: 14px;
+    }
+    ul {
+      margin-top: 6px;
+      margin-bottom: 16px;
+      padding-left: 24px;
+    }
+    li {
+      margin-bottom: 10px;
+    }
+    .alt-bilgi {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid #e5e7eb;
+    }
+    .ayet-vurgu {
+      font-weight: 700;
+      color: #0f5132;
+      margin-bottom: 14px;
+    }
+    a {
+      color: #1d4ed8;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    @media (max-width: 600px) {
+      .sayfa {
+        padding: 28px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sayfa">
+    <h1>Hatim Meal - Gizlilik Politikası</h1>
+    <p class="guncelleme"><strong>Son Güncelleme:</strong> 31 Ekim 2026</p>
+
+    <h2>1. Giriş</h2>
+    <p>Hatim Meal ekibi olarak kullanıcılarımızın gizliliğine ve verilerinin güvenliğine büyük önem veriyoruz. Bu gizlilik politikası, uygulamamızın hangi verileri topladığını ve nasıl kullanıldığını açıklar.</p>
+
+    <h2>2. Toplanan Veriler</h2>
+    <p>Uygulamamız, lisans yönetimi ve kullanıcı senkronizasyonu sağlamak amacıyla aşağıdaki verileri toplamaktadır:</p>
+    <ul>
+      <li><strong>E-posta Adresi ve Ad Soyad Bilgisi:</strong> Google Giriş (Google Sign-In) üzerinden kullanıcıyı tanımak ve lisans haklarını korumak amacıyla e-posta adresiniz sunucularımıza kaydedilir. Ad ve Soyad bilgisini Lisans Ödeme yapan kullanıcıları teyit etmek amaçlı kullanılır ardından bu bilgiler belirli aralıklarla silinir.</li>
+      <li><strong>Cihaz Bilgileri:</strong> Uygulama içi ayarların (yazı boyutu, tema seçimi, okuma kaldığı yer) cihazınızda saklanması amacıyla yerel hafıza (SharedPreferences/Database) kullanılır.</li>
+      <li><strong>Konum Verileri (Yaklaşık Konum):</strong> Namaz vakitlerini bulunduğunuz coğrafi bölgeye göre doğru bir şekilde hesaplayabilmek için cihazınızın konum verilerine (yalnızca uygulama açıkken) erişim talep edilir.</li>
+    </ul>
+
+    <h2>3. Verilerin Kullanımı ve İşlenmesi</h2>
+    <ul>
+      <li>Toplanan e-posta adresleri sadece lisans doğrulama işlemi için kullanılır.</li>
+      <li>Verileriniz asla üçüncü taraflarla paylaşılmaz veya reklam amaçlı kullanılmaz.</li>
+      <li>Uygulamamız tamamen <strong>reklamsızdır</strong> ve lisans alınarak kullanılmalıdır.</li>
+      <li><strong>Konum Verisi İşlenmesi:</strong> Konum verileriniz sadece cihazınızda anlık olarak <strong>(namaz vakitleri hesaplanırken)</strong> işlenir. Arka planda takip <strong>yapılmaz</strong>, sunucularımıza kaydedilmez ve üçüncü şahıslara aktarılmaz. Kullanıcı dilediği zaman cihaz ayarlarından konum iznini geri çekebilir.</li>
+    </ul>
+
+    <h2>4. Foreground Service (Arka Plan Hizmeti)</h2>
+    <p>Uygulamamız, Kur'an-ı Kerim ses dosyalarını oynatmak için <code>mediaPlayback</code> türünde bir ön plan hizmeti kullanır. Bu hizmet, kullanıcı ekranı kapattığında sesin kesilmemesini sağlar ve kullanıcıya bildirim paneli üzerinden kontrol imkanı sunar. Uygulamamıza Bildirim izni vermeniz bu yüzden gereklidir.</p>
+
+    <h2>5. Veri Güvenliği</h2>
+    <p>Kullanıcı verileri, yetkisiz erişimi engellemek amacıyla güvenli sunucularda (Google altyapısı) mühürlenmiş şekilde saklanmaktadır.</p>
+
+    <h2>6. İletişim</h2>
+    <p>Gizlilik politikamız hakkında sorularınız için bizimle <a href="mailto:gunerwithshop@gmail.com">gunerwithshop@gmail.com</a> üzerinden iletişime geçebilirsiniz. Geri bildirimlerinizi bekleriz. Kuran ile kalın.</p>
+
+    <div class="alt-bilgi">
+      <p class="ayet-vurgu">OKU YARADAN RABBİNİN ADIYLA / ALAK SURESİ - AYET: 1</p>
+      <ul>
+        <li><strong>Geliştirici:</strong> Abdulkadir GÜNER</li>
+        <li><strong>Konum:</strong> Türkiye</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>
