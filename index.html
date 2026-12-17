@@ -86,6 +86,25 @@
     }
   </style>
 </head>
+    <script>
+    function aktifDil() {
+      var h = (location.hash || '').replace('#', '');
+      if (['tr', 'en', 'ar'].indexOf(h) !== -1) return h;
+      var d = (navigator.language || 'tr').slice(0, 2);
+      return ['tr', 'en', 'ar'].indexOf(d) !== -1 ? d : 'tr';
+    }
+    function uygula() {
+      var dil = aktifDil();
+      document.querySelectorAll('section[id]').forEach(function (s) {
+        s.style.display = (s.id === dil) ? '' : 'none';
+      });
+      document.querySelectorAll('[data-dil]').forEach(function (e) {
+        e.style.display = (e.getAttribute('data-dil') === dil) ? '' : 'none';
+      });
+    }
+    window.addEventListener('hashchange', uygula);
+    window.addEventListener('DOMContentLoaded', uygula);
+  </script>
 <body>
   <div class="sayfa">
     <p style="text-align:center; font-size:13px;">
@@ -191,15 +210,28 @@
       <p>للاستفسار: <a href="mailto:gunerwithshop@gmail.com">gunerwithshop@gmail.com</a>. ابقَ مع القرآن.</p>
     </section>
 
-    <div class="alt-bilgi">
-      <p class="ayet-vurgu" lang="tr">OKU YARADAN RABBİNİN ADIYLA / ALAK SURESİ - AYET: 1</p>
-      <p class="ayet-vurgu" lang="en" dir="ltr">RECITE IN THE NAME OF YOUR LORD WHO CREATED / SURAH AL-ALAQ - VERSE 1</p>
-      <p class="ayet-vurgu" lang="ar" dir="rtl">اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ / سورة العلق - الآية ١</p>
-      <ul>
-        <li><strong>Geliştirici / Developer / المطوّر:</strong> Abdulkadir GÜNER</li>
-        <li><strong>Konum / Location / الموقع:</strong> Türkiye / Turkey / تركيا</li>
-      </ul>
+        <div class="alt-bilgi">
+      <div data-dil="tr">
+        <p class="ayet-vurgu">OKU YARADAN RABBİNİN ADIYLA / ALAK SURESİ - AYET: 1</p>
+        <ul>
+          <li><strong>Geliştirici:</strong> Abdulkadir GÜNER</li>
+          <li><strong>Konum:</strong> Türkiye</li>
+        </ul>
+      </div>
+      <div data-dil="en" dir="ltr">
+        <p class="ayet-vurgu">RECITE IN THE NAME OF YOUR LORD WHO CREATED / SURAH AL-ALAQ - VERSE 1</p>
+        <ul>
+          <li><strong>Developer:</strong> Abdulkadir GÜNER</li>
+          <li><strong>Location:</strong> Turkey</li>
+        </ul>
+      </div>
+      <div data-dil="ar" dir="rtl">
+        <p class="ayet-vurgu">اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ / سورة العلق - الآية ١</p>
+        <ul>
+          <li><strong>المطوّر:</strong> عبد القادر غونر</li>
+          <li><strong>الموقع:</strong> تركيا</li>
+        </ul>
+      </div>
     </div>
-  </div>
 </body>
 </html>
