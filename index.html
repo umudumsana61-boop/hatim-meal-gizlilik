@@ -1,14 +1,126 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hatim Meal</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 720px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.7;
+      color: #222;
+      background-color: #fafafa;
+    }
+    .card {
+      background: #fff;
+      padding: 28px 32px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    }
+    .lang-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .lang-btn {
+      padding: 6px 14px;
+      border: 1px solid #ccc;
+      background: #fff;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 14px;
+      color: #333;
+      transition: all 0.2s;
+    }
+    .lang-btn.active {
+      background: #1b5e20;
+      color: #fff;
+      border-color: #1b5e20;
+    }
+    h1 {
+      margin-top: 0;
+      color: #1b5e20;
+    }
+    a {
+      color: #1b5e20;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid #eee;
+      font-size: 14px;
+    }
+  </style>
 </head>
-<body style="font-family: sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6;">
-  <h1>Hatim Meal</h1>
-  <p>Hatim Meal, Kur'an-ı Kerim okuma, meal inceleme, ezber takibi ve namaz vakitleri araçlarını bir arada sunan bir mobil uygulamadır.</p>
-  <p><strong>İletişim:</strong> umudumsana61@gmail.com</p>
-  <p><a href="gizlilik.html">Gizlilik Politikası</a></p>
+<body>
+  <div class="card">
+    <div class="lang-bar">
+      <button class="lang-btn active" data-lang="tr" onclick="setLang('tr')">Türkçe</button>
+      <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+      <button class="lang-btn" data-lang="ar" onclick="setLang('ar')">العربية</button>
+    </div>
+
+    <div id="content">
+      <h1 id="title">Hatim Meal</h1>
+      <p id="desc">Hatim Meal, Kur'an-ı Kerim okuma, meal inceleme, ezber takibi ve namaz vakitleri araçlarını bir arada sunan bir mobil uygulamadır.</p>
+      <p><strong id="contact-label">İletişim:</strong> <a href="mailto:umudumsana61@gmail.com">umudumsana61@gmail.com</a></p>
+      <div class="footer">
+        <a id="privacy-link" href="gizlilik.html">Gizlilik Politikası</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const translations = {
+      tr: {
+        dir: "ltr",
+        lang: "tr",
+        title: "Hatim Meal",
+        desc: "Hatim Meal, Kur'an-ı Kerim okuma, meal inceleme, ezber takibi ve namaz vakitleri araçlarını bir arada sunan bir mobil uygulamadır.",
+        contactLabel: "İletişim:",
+        privacyText: "Gizlilik Politikası"
+      },
+      en: {
+        dir: "ltr",
+        lang: "en",
+        title: "Khatm Meal",
+        desc: "Khatm Meal is a mobile application that brings together Quran reading, translation study, memorization tracking, and prayer tools in one place.",
+        contactLabel: "Contact:",
+        privacyText: "Privacy Policy"
+      },
+      ar: {
+        dir: "rtl",
+        lang: "ar",
+        title: "ختم مآل (Hatim Meal)",
+        desc: "تطبيق ختم مآل هو تطبيق للهواتف المحمولة يجمع بين قراءة القرآن الكريم، ودراسة المعاني والترجمة، ومتابعة الحفظ، وأدوات الصلاة في مكان واحد.",
+        contactLabel: "التواصل:",
+        privacyText: "سياسة الخصوصية"
+      }
+    };
+
+    function setLang(lang) {
+      const t = translations[lang];
+      document.documentElement.lang = t.lang;
+      document.documentElement.dir = t.dir;
+      document.title = t.title;
+      document.getElementById("title").textContent = t.title;
+      document.getElementById("desc").textContent = t.desc;
+      document.getElementById("contact-label").textContent = t.contactLabel;
+      document.getElementById("privacy-link").textContent = t.privacyText;
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+    }
+  </script>
 </body>
 </html>
