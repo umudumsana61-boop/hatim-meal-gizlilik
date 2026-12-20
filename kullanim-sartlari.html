@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hatim Meal - Kullanım Şartları / Terms of Service / شروط الاستخدام</title>
+
+  <meta name="google-site-verification" content="sfG-9ERENWfMuoB3va9Tzy-d9YWuy2DzqBYGCBV6sMY" />
+  <meta name="theme-color" content="#0f3d2e">
+
+  <style>
+    :root {
+      --yesil: #1b5e20;
+      --yesil-koyu: #0f3d2e;
+      --altin: #d4af37;
+      --kagit: #fbf7ee;
+      --kart: #ffffff;
+      --metin: #1f2937;
+      --soluk: #6b7280;
+      --cizgi: #e5e7eb;
+      --golge: 0 10px 30px rgba(15, 61, 46, .10);
+    }
+    * { box-sizing: border-box; }
+    /* Her iki sayfa da %30 uzaklaştırılmış (zoom-out) görünümde. */
+    body { zoom: 0.70; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, sans-serif;
+      color: var(--metin);
+      background: var(--kagit);
+      line-height: 1.7;
+    }
+    [dir="rtl"] body { font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", sans-serif; }
+    a { color: var(--yesil); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ---- Üst bar (tanıtım sayfasıyla aynı) ---- */
+    header.ust {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(251, 247, 238, .92);
+      border-bottom: 1px solid var(--cizgi);
+    }
+    .ust-ic {
+      max-width: 1080px; margin: 0 auto; padding: 10px 20px;
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .marka { font-weight: 800; font-size: 18px; color: var(--yesil); display: flex; align-items: center; gap: 8px; }
+    .marka .nokta { width: 10px; height: 10px; border-radius: 50%; background: var(--altin); display: inline-block; }
+    nav.linkler { display: flex; gap: 14px; margin-inline-start: auto; flex-wrap: wrap; align-items: center; }
+    nav.linkler a { color: var(--metin); font-weight: 600; font-size: 14px; }
+    .dil-bar { display: flex; gap: 6px; direction: ltr; }
+    .dil-btn {
+      border: 1px solid var(--cizgi); background: #fff; color: #333;
+      padding: 4px 12px; border-radius: 999px; cursor: pointer; font-size: 13px;
+      transition: .2s;
+    }
+    .dil-btn.active { background: var(--yesil); color: #fff; border-color: var(--yesil); }
+
+    /* ---- Hero ---- */
+    .hero {
+      background: radial-gradient(1200px 400px at 50% -10%, #2e7d32 0%, var(--yesil-koyu) 55%, #08251b 100%);
+      color: #fff; text-align: center; padding: 46px 20px 40px;
+    }
+    .hero .susleme { color: var(--altin); letter-spacing: 6px; font-size: 20px; margin-bottom: 6px; }
+    .hero h1 { margin: 0 0 6px; font-size: clamp(24px, 4vw, 34px); font-weight: 900; }
+    .hero p { margin: 0; color: rgba(255,255,255,.8); font-size: 15px; }
+
+    /* ---- İçerik kartı ---- */
+    main { max-width: 900px; margin: -22px auto 40px; padding: 0 20px; }
+    .icerik {
+      background: var(--kart);
+      border: 1px solid var(--cizgi);
+      border-radius: 18px;
+      box-shadow: var(--golge);
+      padding: 34px 40px 40px;
+    }
+    .icerik h1 {
+      font-size: 24px;
+      color: var(--yesil-koyu);
+      margin: 0 0 4px;
+    }
+    .guncelleme { color: var(--soluk); font-size: 14px; margin: 0 0 22px; }
+    .icerik h2 {
+      font-size: 18px;
+      color: var(--yesil-koyu);
+      margin-top: 26px;
+      margin-bottom: 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--cizgi);
+    }
+    .icerik p { margin: 8px 0 14px; }
+    .icerik ul { margin: 8px 0 16px; padding-inline-start: 24px; }
+    .icerik li { margin-bottom: 8px; }
+    .icerik code { background: rgba(27,94,32,.08); padding: 1px 5px; border-radius: 4px; }
+    section[dir="rtl"] { text-align: right; }
+    section[dir="rtl"] ul { padding-inline-start: 0; padding-inline-end: 24px; }
+
+    /* ---- Alt bilgi ---- */
+    footer {
+      border-top: 1px solid var(--cizgi); padding: 26px 20px;
+      text-align: center; color: var(--soluk); font-size: 14px;
+    }
+    footer .satir { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 8px; }
+    .alt-bilgi { margin: 8px auto 0; max-width: 700px; }
+    .ayet-vurgu { font-weight: 700; color: #0f5132; margin-bottom: 10px; }
+
+    @media (max-width: 600px) {
+      .icerik { padding: 24px 18px 30px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="ust">
+    <div class="ust-ic">
+      <a class="marka" href="index.html"><span class="nokta"></span><span id="marka">Kuran Hatim Meal</span></a>
+      <div class="dil-bar">
+        <button class="dil-btn active" data-lang="tr" onclick="dilSec('tr')">Türkçe</button>
+        <button class="dil-btn" data-lang="en" onclick="dilSec('en')">English</button>
+        <button class="dil-btn" data-lang="ar" onclick="dilSec('ar')">العربية</button>
+      </div>
+      <nav class="linkler">
+        <a href="index.html" id="anaSayfa">Ana Sayfa</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="susleme">۩</div>
+    <h1 id="heroBaslik">Gizlilik Politikası</h1>
+    <p id="heroAlt">Hesap, lisans ve okuma verileriniz hakkında</p>
+  </div>
+
+  <main>
+    <div class="icerik">
+      <section id="tr" lang="tr">
+        <h1>Kuran Hatim Meal - Kullanım Şartları</h1>
+        <p class="guncelleme"><strong>Son Güncelleme:</strong> 19 Aralık 2026</p>
+
+        <h2>1. Kabul</h2>
+        <p>Hatim Meal uygulamasını kullanarak bu Kullanım Şartlarını kabul etmiş olursunuz. Kabul etmiyorsanız uygulamayı kullanmayınız.</p>
+
+        <h2>2. Lisans</h2>
+        <p>Uygulama reklamsızdır ve kişisel, devredilemez bir lisansla kullanılır. Lisansın satın alınması, iadesi ve iptali ilgili mağazanın kurallarına tabidir.</p>
+
+        <h2>3. Hesap</h2>
+        <p>Google hesabıyla giriş yapılır. Hesabınızın güvenliğinden ve hesabınızda yapılan işlemlerden siz sorumlusunuz.</p>
+
+        <h2>4. Kabul Edilebilir Kullanım</h2>
+        <p>Yasadışı, tehdit edici, hakaret içeren, nefret söylemi barındıran, spam niteliğinde veya başkalarının haklarını ihlal eden davranışlar yasaktır.</p>
+
+        <h2>5. Kullanıcı İçeriği</h2>
+        <p>Mesajlara yazdığınız yorumların sorumluluğu size aittir. Uygunsuz içerik şikâyet edilebilir ve yönetici tarafından kaldırılabilir; tekrarlanan ihlallerde erişim kısıtlanabilir.</p>
+
+        <h2>6. Fikri Mülkiyet</h2>
+        <p>Uygulama, tasarımı ve yazılımı geliştiriciye aittir. Kur'an metni ve meal içerikleri kendi kaynaklarına aittir ve ilgili hakları saklıdır.</p>
+
+        <h2>7. İçerik Doğruluğu</h2>
+        <p>Metin ve çevirilerde hata olabilir. İbadet ve hüküm için güvenilir Mushaf kaynağına başvurmanız önerilir.</p>
+
+        <h2>8. Garanti Reddi</h2>
+        <p>Uygulama "olduğu gibi" sunulur; kesintisiz, hatasız veya her cihazda aynı çalışacağı garanti edilmez.</p>
+
+        <h2>9. Sorumluluk Sınırı</h2>
+        <p>Yürürlükteki hukukun izin verdiği ölçüde, uygulamanın kullanımından doğan dolaylı veya arızi zararlardan sorumlu tutulamayız.</p>
+
+        <h2>10. Değişiklik ve Fesih</h2>
+        <p>Bu şartlar güncellenebilir. Kötüye kullanım hâlinde erişim önceden bildirim olmaksızın sonlandırılabilir.</p>
+
+        <h2>11. Uygulanacak Hukuk</h2>
+        <p>Türkiye Cumhuriyeti kanunları uygulanır.</p>
+
+        <h2>12. İletişim</h2>
+        <p>Sorularınız için <a href="mailto:umudumsana61@gmail.com">umudumsana61@gmail.com</a> adresine yazabilirsiniz.</p>
+      </section>
+
+      <section id="en" lang="en" dir="ltr" style="display:none">
+        <h1>Quran Khatm &amp; Translation - Terms of Service</h1>
+        <p class="guncelleme"><strong>Last updated:</strong> December 19, 2026</p>
+
+        <h2>1. Acceptance</h2>
+        <p>By using Hatim Meal you agree to these Terms of Service. If you do not agree, do not use the app.</p>
+
+        <h2>2. License</h2>
+        <p>The app is ad-free and used under a personal, non-transferable license. Purchase, refund and revocation are subject to the rules of the relevant store.</p>
+
+        <h2>3. Account</h2>
+        <p>You sign in with a Google account. You are responsible for the security of your account and for activity performed with it.</p>
+
+        <h2>4. Acceptable Use</h2>
+        <p>Unlawful, threatening, abusive, hateful, spammy behavior or conduct that infringes the rights of others is prohibited.</p>
+
+        <h2>5. User Content</h2>
+        <p>You are responsible for the comments you post on messages. Inappropriate content may be reported and removed by the administrator; access may be restricted for repeated violations.</p>
+
+        <h2>6. Intellectual Property</h2>
+        <p>The app, its design and software belong to the developer. Quran text and translation content belong to their respective sources and rights are reserved.</p>
+
+        <h2>7. Content Accuracy</h2>
+        <p>Text and translations may contain errors. For worship and rulings you should consult a reliable Mushaf source.</p>
+
+        <h2>8. Disclaimer of Warranty</h2>
+        <p>The app is provided "as is"; no guarantee is made that it will be uninterrupted, error-free or identical on every device.</p>
+
+        <h2>9. Limitation of Liability</h2>
+        <p>To the extent permitted by applicable law, we are not liable for indirect or incidental damages arising from the use of the app.</p>
+
+        <h2>10. Changes and Termination</h2>
+        <p>These terms may be updated. In case of abuse, access may be terminated without prior notice.</p>
+
+        <h2>11. Governing Law</h2>
+        <p>The laws of the Republic of Türkiye apply.</p>
+
+        <h2>12. Contact</h2>
+        <p>For questions, email <a href="mailto:umudumsana61@gmail.com">umudumsana61@gmail.com</a>.</p>
+      </section>
+
+      <section id="ar" lang="ar" dir="rtl" style="display:none">
+        <h1>ختم القرآن والترجمة - شروط الاستخدام</h1>
+        <p class="guncelleme"><strong>آخر تحديث:</strong> ١٩ ديسمبر ٢٠٢٦</p>
+
+        <h2>١. القبول</h2>
+        <p>باستخدامك تطبيق Hatim Meal فإنك توافق على شروط الاستخدام هذه. وإذا لم توافق فلا تستخدم التطبيق.</p>
+
+        <h2>٢. الترخيص</h2>
+        <p>التطبيق خالٍ من الإعلانات ويُستخدم بترخيص شخصي غير قابل للتحويل. تخضع عملية الشراء والاسترداد والإلغاء لقواعد المتجر المعني.</p>
+
+        <h2>٣. الحساب</h2>
+        <p>يتم تسجيل الدخول بحساب Google. وأنت مسؤول عن أمان حسابك وعن الأنشطة التي تُجرى من خلاله.</p>
+
+        <h2>٤. الاستخدام المقبول</h2>
+        <p>يُحظر السلوك غير القانوني أو التهديدي أو المسيء أو الحاض على الكراهية أو الرسائل المزعجة أو ما ينتهك حقوق الآخرين.</p>
+
+        <h2>٥. محتوى المستخدم</h2>
+        <p>أنت مسؤول عن التعليقات التي تكتبها على الرسائل. ويمكن الإبلاغ عن المحتوى غير اللائق ويزيله المسؤول؛ وقد يُقيَّد الوصول في حال التكرار.</p>
+
+        <h2>٦. الملكية الفكرية</h2>
+        <p>التطبيق وتصميمه وبرمجياته مملوكة للمطوّر. ويخصّ نص القرآن والترجمات مصادرها الأصلية، وجميع حقوقها محفوظة.</p>
+
+        <h2>٧. دقة المحتوى</h2>
+        <p>قد تحتوي النصوص والترجمات على أخطاء. ويُوصى بالرجوع إلى مصحف موثوق للعبادة والأحكام.</p>
+
+        <h2>٨. إخلاء الضمان</h2>
+        <p>يُقدَّم التطبيق «كما هو»؛ ولا نضمن أنه سيعمل دون انقطاع أو أخطاء أو بنفس الشكل على كل جهاز.</p>
+
+        <h2>٩. حدود المسؤولية</h2>
+        <p>في الحدود التي يسمح بها القانون المعمول به، لا نتحمل مسؤولية الأضرار غير المباشرة أو العرضية الناتجة عن استخدام التطبيق.</p>
+
+        <h2>١٠. التغييرات وإنهاء الخدمة</h2>
+        <p>قد تُحدَّث هذه الشروط. وفي حال إساءة الاستخدام قد يتم إنهاء الوصول دون إشعار مسبق.</p>
+
+        <h2>١١. القانون الواجب التطبيق</h2>
+        <p>تُطبَّق قوانين جمهورية تركيا.</p>
+
+        <h2>١٢. التواصل</h2>
+        <p>للاستفسار: <a href="mailto:umudumsana61@gmail.com">umudumsana61@gmail.com</a>.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="satir">
+      <a href="index.html" id="altMarka">Hatim Meal</a>
+      <a href="mailto:umudumsana61@gmail.com">umudumsana61@gmail.com</a>
+    </div>
+    <div class="alt-bilgi">
+      <p class="ayet-vurgu" data-dil="tr">OKU YARADAN RABBİNİN ADIYLA / ALAK SURESİ - AYET: 1</p>
+      <p class="ayet-vurgu" data-dil="en" style="display:none">RECITE IN THE NAME OF YOUR LORD WHO CREATED / SURAH AL-ALAQ - VERSE 1</p>
+      <p class="ayet-vurgu" data-dil="ar" style="display:none">اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ / سورة العلق - الآية ١</p>
+      <div data-dil="tr">Geliştirici: Abdulkadir GÜNER · Türkiye</div>
+      <div data-dil="en" style="display:none">Developer: Abdulkadir GÜNER · Turkey</div>
+      <div data-dil="ar" style="display:none">المطوّر: عبد القادر غونر · تركيا</div>
+    </div>
+  </footer>
+
+  <script>
+    // Uygulama adı ve sayfa başlığı dile göre gösterilir.
+    const MARKA = { tr: "Kuran Hatim Meal", en: "Quran Khatm & Translation", ar: "ختم القرآن والترجمة" };
+    const HERO = { tr: "Kullanım Şartları", en: "Terms of Service", ar: "شروط الاستخدام" };
+    const NAV = { tr: "Ana Sayfa", en: "Home", ar: "الرئيسية" };
+    const HERO_ALT = {
+      tr: "Hizmetin kullanımına ilişkin kurallar",
+      en: "Rules for using the service",
+      ar: "قواعد استخدام الخدمة"
+    };
+
+    function dilSec(kod) {
+      document.documentElement.lang = kod;
+      document.getElementById('marka').textContent = MARKA[kod] || MARKA.tr;
+      document.getElementById('anaSayfa').textContent = NAV[kod] || NAV.tr;
+      document.getElementById('altMarka').textContent = MARKA[kod] || MARKA.tr;
+      document.getElementById('heroBaslik').textContent = HERO[kod] || HERO.tr;
+      document.getElementById('heroAlt').textContent = HERO_ALT[kod] || HERO_ALT.tr;
+      document.documentElement.dir = kod === 'ar' ? 'rtl' : 'ltr';
+      document.querySelectorAll('section[id]').forEach(s => { s.style.display = (s.id === kod) ? '' : 'none'; });
+      document.querySelectorAll('[data-dil]').forEach(e => { e.style.display = (e.getAttribute('data-dil') === kod) ? '' : 'none'; });
+      document.querySelectorAll('.dil-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === kod));
+      try { localStorage.setItem('tanitim_dil', kod); } catch (e) {}
+      if (history.replaceState) history.replaceState(null, '', '#' + kod);
+    }
+
+    (function () {
+      const h = (location.hash || '').replace('#', '');
+      let kayitli = null;
+      try { kayitli = localStorage.getItem('tanitim_dil'); } catch (e) {}
+      const tarayici = (navigator.language || 'tr').slice(0, 2);
+      const aday = h || kayitli || tarayici;
+      dilSec(['tr', 'en', 'ar'].includes(aday) ? aday : 'tr');
+    })();
+  </script>
+</body>
+</html>
