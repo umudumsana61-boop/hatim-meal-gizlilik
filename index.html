@@ -121,6 +121,8 @@
       width: 30px; height: 30px; border-radius: 50%;
       background: var(--yesil); color: #fff; font-weight: 900; display: grid; place-items: center; font-size: 14px;
     }
+    /* Arapça seçilince adım numaraları da Arapça rakamla gösterilir. */
+    body.dil-ar .adim::before { content: counter(adim, arabic-indic); }
     .adim h3 { margin: 6px 0 4px; font-size: 16px; color: var(--yesil-koyu); }
     .adim p { margin: 0; color: var(--soluk); font-size: 14px; }
 
@@ -170,7 +172,7 @@
         <a href="#nasil" data-i18n="navNasil"></a>
         <a href="#sss" data-i18n="navSss"></a>
         <!-- Gizlilik politikası üst barda her zaman görünür -->
-        <a class="gizlilik-ust" id="gizlilikUst" href="https://umudumsana61-boop.github.io/hatim-meal-gizlilik/" target="_blank" rel="noopener"></a>
+        <a class="gizlilik-ust" id="gizlilikUst" href="https://umudumsana61-boop.github.io/hatim-meal-gizlilik/gizlilik.html" target="_blank" rel="noopener"></a>
       </nav>
     </div>
   </header>
@@ -217,7 +219,7 @@
   <footer>
     <div class="satir">
       <a href="https://play.google.com/store/apps/details?id=com.islamic.hatimmeal" target="_blank" rel="noopener">Google Play</a>
-      <a href="https://umudumsana61-boop.github.io/hatim-meal-gizlilik/" target="_blank" rel="noopener" id="gizlilikAlt"></a>
+      <a href="https://umudumsana61-boop.github.io/hatim-meal-gizlilik/gizlilik.html" target="_blank" rel="noopener" id="gizlilikAlt"></a>
       <a href="mailto:umudumsana61@gmail.com" id="iletisimAlt"></a>
     </div>
     <div id="telif"></div>
@@ -333,8 +335,25 @@
       }
     };
 
+    /** Arapça arayüzde Batı rakamlarını Arapça-Batı (٠١٢٣) rakamlarına çevirir. */
+    function rakamCevir(deger) {
+      if (typeof deger === "string") {
+        return deger.replace(/[0-9]/g, d => "٠١٢٣٤٥٦٧٨٩"[+d]);
+      }
+      if (Array.isArray(deger)) return deger.map(rakamCevir);
+      if (deger && typeof deger === "object") {
+        const sonuc = {};
+        for (const anahtar in deger) sonuc[anahtar] = rakamCevir(deger[anahtar]);
+        return sonuc;
+      }
+      return deger;
+    }
+
     function dilSec(kod) {
-      const t = ICERIK[kod] || ICERIK.tr;
+      const ham = ICERIK[kod] || ICERIK.tr;
+      // Arapçada tüm metinlerdeki rakamlar Arapça rakama çevrilir.
+      const t = ham.dil === "ar" ? rakamCevir(ham) : ham;
+      document.body.classList.toggle("dil-ar", kod === "ar");
       document.documentElement.lang = t.dil;
       document.documentElement.dir = t.yon;
       try { localStorage.setItem("tanitim_dil", kod); } catch (e) {}
