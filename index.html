@@ -3,124 +3,392 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hatim Meal</title>
+  <title>Hatim Meal - Kur'an Hatim & Meal</title>
+  <meta name="description" content="Hatim Meal: Quran reading, translation, khatm tracking, memorization and prayer times in one app.">
+  <meta name="theme-color" content="#0f3d2e">
+  <meta name="robots" content="index,follow">
+
+  <!-- Sosyal paylaşım (Open Graph / Twitter). og:image yolunu sayfa yayınlanınca
+       tam URL yapman önerilir (örn. https://.../tanitim/ikon.png). -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hatim Meal">
+  <meta property="og:title" content="Hatim Meal - Kur'an Hatim &amp; Meal">
+  <meta property="og:description" content="Kur'an okuma, meal, hatim takibi, ezber ve namaz araçları tek uygulamada.">
+  <meta property="og:image" content="ikon.png">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Hatim Meal - Kur'an Hatim &amp; Meal">
+  <meta name="twitter:description" content="Kur'an okuma, meal, hatim takibi, ezber ve namaz araçları tek uygulamada.">
+  <meta name="twitter:image" content="ikon.png">
   <style>
+    :root {
+      --yesil: #1b5e20;
+      --yesil-koyu: #0f3d2e;
+      --altin: #d4af37;
+      --kagit: #fbf7ee;
+      --kart: #ffffff;
+      --metin: #1f2937;
+      --soluk: #6b7280;
+      --cizgi: #e5e7eb;
+      --golge: 0 10px 30px rgba(15, 61, 46, .10);
+    }
+    * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      max-width: 720px;
-      margin: 40px auto;
-      padding: 0 20px;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, sans-serif;
+      color: var(--metin);
+      background: var(--kagit);
       line-height: 1.7;
-      color: #222;
-      background-color: #fafafa;
     }
-    .card {
-      background: #fff;
-      padding: 28px 32px;
-      border-radius: 12px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    [dir="rtl"] body { font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", sans-serif; }
+    a { color: var(--yesil); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ---- Üst bar ---- */
+    header.ust {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(251, 247, 238, .92);
+      border-bottom: 1px solid var(--cizgi);
     }
-    .lang-bar {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 24px;
-      flex-wrap: wrap;
+    .ust-ic {
+      max-width: 1080px; margin: 0 auto; padding: 10px 20px;
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
     }
-    .lang-btn {
-      padding: 6px 14px;
-      border: 1px solid #ccc;
-      background: #fff;
-      border-radius: 20px;
-      cursor: pointer;
-      font-size: 14px;
-      color: #333;
-      transition: all 0.2s;
+    .marka { font-weight: 800; font-size: 18px; color: var(--yesil); display: flex; align-items: center; gap: 8px; }
+    .marka .nokta { width: 10px; height: 10px; border-radius: 50%; background: var(--altin); display: inline-block; }
+    nav.linkler { display: flex; gap: 14px; margin-inline-start: auto; flex-wrap: wrap; }
+    nav.linkler a { color: var(--metin); font-weight: 600; font-size: 14px; }
+    /* Dil düğmelerinin sırası RTL'de de değişmesin: TR / EN / AR sabit. */
+    .dil-bar { display: flex; gap: 6px; direction: ltr; }
+    .dil-btn {
+      border: 1px solid var(--cizgi); background: #fff; color: #333;
+      padding: 4px 12px; border-radius: 999px; cursor: pointer; font-size: 13px;
+      transition: .2s;
     }
-    .lang-btn.active {
-      background: #1b5e20;
-      color: #fff;
-      border-color: #1b5e20;
+    .dil-btn.active { background: var(--yesil); color: #fff; border-color: var(--yesil); }
+    .gizlilik-ust {
+      font-size: 13px; font-weight: 700; color: var(--yesil);
+      border: 1px solid var(--yesil); border-radius: 999px; padding: 3px 12px;
     }
-    h1 {
-      margin-top: 0;
-      color: #1b5e20;
+
+    /* ---- Hero ---- */
+    .hero {
+      background: radial-gradient(1200px 400px at 50% -10%, #2e7d32 0%, var(--yesil-koyu) 55%, #08251b 100%);
+      color: #fff; text-align: center; padding: 64px 20px 56px;
     }
-    a {
-      color: #1b5e20;
-      text-decoration: none;
-      font-weight: 600;
+    .hero h1 { font-size: clamp(28px, 5vw, 46px); margin: 0 0 12px; font-weight: 900; letter-spacing: -.5px; }
+    .hero p { max-width: 640px; margin: 0 auto 26px; color: rgba(255,255,255,.85); font-size: 17px; }
+    .hero .susleme { color: var(--altin); letter-spacing: 6px; font-size: 20px; margin-bottom: 8px; }
+    .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 24px; border-radius: 12px; font-weight: 800; font-size: 15px;
+      transition: transform .15s, box-shadow .15s;
     }
-    a:hover {
-      text-decoration: underline;
+    .btn:hover { transform: translateY(-2px); text-decoration: none; }
+    .btn-birincil { background: var(--altin); color: #1a1a1a; box-shadow: 0 6px 18px rgba(212,175,55,.35); }
+    .btn-ikincil { background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.3); }
+
+    /* ---- Bölümler ---- */
+    main { max-width: 1080px; margin: 0 auto; padding: 0 20px 40px; }
+    section { padding: 46px 0 10px; }
+    .baslik { text-align: center; margin-bottom: 28px; }
+    .baslik h2 { font-size: clamp(22px, 3.4vw, 30px); margin: 0 0 6px; color: var(--yesil-koyu); font-weight: 900; }
+    .baslik p { margin: 0; color: var(--soluk); }
+
+    .kartlar { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .kart {
+      background: var(--kart); border: 1px solid var(--cizgi); border-radius: 16px;
+      padding: 22px; box-shadow: var(--golge); transition: transform .2s, border-color .2s;
     }
-    .footer {
-      margin-top: 24px;
-      padding-top: 16px;
-      border-top: 1px solid #eee;
-      font-size: 14px;
+    .kart:hover { transform: translateY(-3px); border-color: rgba(27,94,32,.3); }
+    .kart .ikon {
+      width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+      font-size: 22px; background: rgba(27,94,32,.08); margin-bottom: 12px;
     }
+    .kart h3 { margin: 0 0 6px; font-size: 17px; color: var(--yesil-koyu); }
+    .kart p { margin: 0; color: var(--soluk); font-size: 14.5px; }
+
+    /* ---- Adımlar ---- */
+    .adimlar { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; counter-reset: adim; }
+    .adim { background: var(--kart); border-radius: 16px; padding: 22px; border: 1px solid var(--cizgi); position: relative; }
+    .adim::before {
+      counter-increment: adim; content: counter(adim);
+      position: absolute; top: -14px; inset-inline-start: 20px;
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--yesil); color: #fff; font-weight: 900; display: grid; place-items: center; font-size: 14px;
+    }
+    .adim h3 { margin: 6px 0 4px; font-size: 16px; color: var(--yesil-koyu); }
+    .adim p { margin: 0; color: var(--soluk); font-size: 14px; }
+
+    /* ---- SSS ---- */
+    .sss { max-width: 760px; margin: 0 auto; }
+    details {
+      background: var(--kart); border: 1px solid var(--cizgi); border-radius: 12px;
+      padding: 14px 18px; margin-bottom: 10px;
+    }
+    details summary { cursor: pointer; font-weight: 700; color: var(--yesil-koyu); }
+    details p { margin: 10px 0 0; color: var(--soluk); }
+
+    /* ---- Alt bilgi ---- */
+    footer {
+      border-top: 1px solid var(--cizgi); margin-top: 30px; padding: 26px 20px;
+      text-align: center; color: var(--soluk); font-size: 14px;
+    }
+    footer .satir { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 8px; }
   </style>
+
+  <!-- Yapısal veri: mağaza aramalarında uygulama bilgisi -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Hatim Meal",
+    "operatingSystem": "Android",
+    "applicationCategory": "LifestyleApplication",
+    "installUrl": "https://play.google.com/store/apps/details?id=com.islamic.hatimmeal",
+    "inLanguage": ["tr", "en", "ar"],
+    "description": "Quran reading, translation, khatm tracking, memorization and prayer tools in one app."
+  }
+  </script>
 </head>
 <body>
-  <div class="card">
-    <div class="lang-bar">
-      <button class="lang-btn active" data-lang="tr" onclick="setLang('tr')">Türkçe</button>
-      <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
-      <button class="lang-btn" data-lang="ar" onclick="setLang('ar')">العربية</button>
-    </div>
-
-    <div id="content">
-      <h1 id="title">Hatim Meal</h1>
-      <p id="desc">Hatim Meal, Kur'an-ı Kerim okuma, meal inceleme, ezber takibi ve namaz vakitleri araçlarını bir arada sunan bir mobil uygulamadır.</p>
-      <p><strong id="contact-label">İletişim:</strong> <a href="mailto:umudumsana61@gmail.com">umudumsana61@gmail.com</a></p>
-      <div class="footer">
-        <a id="privacy-link" href="gizlilik.html">Gizlilik Politikası</a>
+  <!-- ÜST BAR: dil seçimi + gizlilik erişimi -->
+  <header class="ust">
+    <div class="ust-ic">
+      <span class="marka"><span class="nokta"></span><span id="marka">Hatim Meal</span></span>
+      <div class="dil-bar">
+        <button class="dil-btn active" data-lang="tr" onclick="dilSec('tr')">Türkçe</button>
+        <button class="dil-btn" data-lang="en" onclick="dilSec('en')">English</button>
+        <button class="dil-btn" data-lang="ar" onclick="dilSec('ar')">العربية</button>
       </div>
+      <nav class="linkler">
+        <a href="#ozellikler" data-i18n="navOzellik"></a>
+        <a href="#nasil" data-i18n="navNasil"></a>
+        <a href="#sss" data-i18n="navSss"></a>
+        <!-- Gizlilik politikası üst barda her zaman görünür -->
+        <a class="gizlilik-ust" id="gizlilikUst" href="https://umudumsana61-boop.github.io/hatim-meal-gizlilik/" target="_blank" rel="noopener"></a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="susleme">۩</div>
+    <h1 id="heroBaslik"></h1>
+    <p id="heroAciklama"></p>
+    <div class="cta">
+      <a class="btn btn-birincil" id="indirBtn" href="https://play.google.com/store/apps/details?id=com.islamic.hatimmeal" target="_blank" rel="noopener"></a>
+      <a class="btn btn-ikincil" id="kesfetBtn" href="#ozellikler"></a>
     </div>
   </div>
 
+  <main>
+    <!-- ÖZELLİKLER -->
+    <section id="ozellikler">
+      <div class="baslik">
+        <h2 id="ozellikBaslik"></h2>
+        <p id="ozellikAlt"></p>
+      </div>
+      <div class="kartlar" id="ozellikKartlari"></div>
+    </section>
+
+    <!-- NASIL ÇALIŞIR -->
+    <section id="nasil">
+      <div class="baslik">
+        <h2 id="nasilBaslik"></h2>
+        <p id="nasilAlt"></p>
+      </div>
+      <div class="adimlar" id="adimKartlari"></div>
+    </section>
+
+    <!-- SSS -->
+    <section id="sss">
+      <div class="baslik">
+        <h2 id="sssBaslik"></h2>
+      </div>
+      <div class="sss" id="sssListesi"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="satir">
+      <a href="https://play.google.com/store/apps/details?id=com.islamic.hatimmeal" target="_blank" rel="noopener">Google Play</a>
+      <a href="https://umudumsana61-boop.github.io/hatim-meal-gizlilik/" target="_blank" rel="noopener" id="gizlilikAlt"></a>
+      <a href="mailto:umudumsana61@gmail.com" id="iletisimAlt"></a>
+    </div>
+    <div id="telif"></div>
+  </footer>
+
   <script>
-    const translations = {
+    // Not: Mağaza bağlantısı yayınlanınca gerçek Play adresiyle değiştirilebilir.
+    const ICERIK = {
       tr: {
-        dir: "ltr",
-        lang: "tr",
-        title: "Hatim Meal",
-        desc: "Hatim Meal, Kur'an-ı Kerim okuma, meal inceleme, ezber takibi ve namaz vakitleri araçlarını bir arada sunan bir mobil uygulamadır.",
-        contactLabel: "İletişim:",
-        privacyText: "Gizlilik Politikası"
+        dil: "tr", yon: "ltr", marka: "Hatim Meal",
+        navOzellik: "Özellikler", navNasil: "Nasıl Çalışır", navSss: "SSS",
+        gizlilik: "Gizlilik Politikası",
+        heroBaslik: "Kur'an'ı oku, anla, hatmini takip et",
+        heroAciklama: "Hatim Meal; meal ve Arapça okuma, hatim takibi, canlı kelime takibi, ezber çalışması ve namaz araçlarını tek uygulamada birleştirir.",
+        indir: "Google Play'den İndir", kesfet: "Özellikleri Keşfet",
+        ozellikBaslik: "Tek uygulamada Kur'an yolculuğu",
+        ozellikAlt: "Okumaktan anlamaya, ezberden namaza kadar her adım yanında.",
+        ozellikler: [
+          ["📖", "Meal & Arapça Okuma", "Ayet ayet meal veya Arapça metin modunda oku; kaldığın yerden devam et."],
+          ["🎯", "Hatim Takibi", "Okuduğun ayetleri işaretle, cüz ve sûre ilerlemeni gör, manevi puanını biriktir."],
+          ["🔊", "Süper Hatim - Canlı Kelime Takibi", "Ses okunurken vurgulanan kelimeyi canlı takip et; akış haritasını düzenle."],
+          ["🧠", "Ezber Paneli", "Sûre ve ayet bazında ezber durumunu, tekrar sayaçlarını ve ilerlemeni yönet."],
+          ["🕌", "Namaz Vakitleri & Namaz Paneli", "Bulunduğun yere göre vakitler; kılınış rehberi, dualar ve namazda okunan sûreler."],
+          ["⭐", "Favoriler & Kısayollar", "Ayetleri favorile; son okuduğun yere tek dokunuşla dön."],
+          ["🌍", "Üç Dil", "Türkçe, İngilizce ve Arapça; Arapça metin sağdan sola doğal akar."],
+          ["📥", "Çevrimdışı", "İndirdiğin sesler ve yerel kayıtlar sayesinde internet olmadan da oku."]
+        ],
+        nasilBaslik: "Nasıl çalışır?",
+        nasilAlt: "Üç adımda okumaya başla.",
+        adimlar: [
+          ["Hafızını seç", "Ses indirme ve okuma için hafız panelinden hafızını seç."],
+          ["Modunu belirle", "Arapça takip, meal ya da ezber modu."],
+          ["Oku ve ilerle", "Ayetleri işaretle; hatmini, ezberini ve puanını takip et."]
+        ],
+        sssBaslik: "Sık sorulan sorular",
+        sss: [
+          ["Uygulama ücretsiz mi?", "Uygulama reklamsızdır ve lisans ile kullanılır."],
+          ["Sesler internet gerektirir mi?", "Sesleri bir kez indirdikten sonra çevrimdışı dinleyebilirsin."],
+          ["Verilerim nerede tutuluyor?", "Lisans ve hesap verileri güvenli sunucularda; okuma ve ayar verileri cihazında saklanır."],
+          ["Hangi diller destekleniyor?", "Türkçe, İngilizce ve Arapça."]
+        ],
+        iletisim: "İletişim", telif: "© 2026 Hatim Meal · Tüm hakları saklıdır."
       },
       en: {
-        dir: "ltr",
-        lang: "en",
-        title: "Khatm Meal",
-        desc: "Khatm Meal is a mobile application that brings together Quran reading, translation study, memorization tracking, and prayer tools in one place.",
-        contactLabel: "Contact:",
-        privacyText: "Privacy Policy"
+        dil: "en", yon: "ltr", marka: "Hatim Meal",
+        navOzellik: "Features", navNasil: "How it works", navSss: "FAQ",
+        gizlilik: "Privacy Policy",
+        heroBaslik: "Read, understand and track your Quran completion",
+        heroAciklama: "Hatim Meal brings together translation and Arabic reading, khatm tracking, live word tracking, memorization and prayer tools in one app.",
+        indir: "Get it on Google Play", kesfet: "Explore features",
+        ozellikBaslik: "Your Quran journey in one app",
+        ozellikAlt: "From reading to understanding, from memorization to prayer.",
+        ozellikler: [
+          ["📖", "Translation & Arabic Reading", "Read verse by verse in translation or Arabic mode; continue where you left off."],
+          ["🎯", "Khatm Tracking", "Mark the verses you read, follow your juz and surah progress, and collect your spiritual points."],
+          ["🔊", "Super Khatm - Live Word Tracking", "Follow the highlighted word live while audio plays; edit the flow map."],
+          ["🧠", "Memorization Panel", "Manage your memorization status, repetition counters and progress by surah and verse."],
+          ["🕌", "Prayer Times & Prayer Panel", "Times for your location; prayer guide, supplications and surahs recited in prayer."],
+          ["⭐", "Favorites & Shortcuts", "Favorite verses and jump back to your last position with one tap."],
+          ["🌍", "Three Languages", "Turkish, English and Arabic; Arabic text flows naturally right to left."],
+          ["📥", "Offline", "Read without internet thanks to downloaded audio and local storage."]
+        ],
+        nasilBaslik: "How it works",
+        nasilAlt: "Start reading in three steps.",
+        adimlar: [
+          ["Choose your reciter", "Pick your reciter from the Reciter panel for audio and reading."],
+          ["Pick your mode", "Arabic tracking, translation or memorization mode."],
+          ["Read and progress", "Mark verses; track your khatm, memorization and points."]
+        ],
+        sssBaslik: "Frequently asked questions",
+        sss: [
+          ["Is the app free?", "The app is ad-free and used with a license."],
+          ["Do the audio files need internet?", "After downloading them once, you can listen offline."],
+          ["Where is my data stored?", "License and account data on secure servers; reading and settings data on your device."],
+          ["Which languages are supported?", "Turkish, English and Arabic."]
+        ],
+        iletisim: "Contact", telif: "© 2026 Hatim Meal · All rights reserved."
       },
       ar: {
-        dir: "rtl",
-        lang: "ar",
-        title: "ختم مآل (Hatim Meal)",
-        desc: "تطبيق ختم مآل هو تطبيق للهواتف المحمولة يجمع بين قراءة القرآن الكريم، ودراسة المعاني والترجمة، ومتابعة الحفظ، وأدوات الصلاة في مكان واحد.",
-        contactLabel: "التواصل:",
-        privacyText: "سياسة الخصوصية"
+        dil: "ar", yon: "rtl", marka: "ختم مآل",
+        navOzellik: "الميزات", navNasil: "كيف يعمل", navSss: "الأسئلة",
+        gizlilik: "سياسة الخصوصية",
+        heroBaslik: "اقرأ القرآن وتفهّمه وتابع ختمتك",
+        heroAciklama: "يجمع تطبيق ختم مآل بين قراءة القرآن والترجمة، ومتابعة الختمة، وتتبع الكلمات بشكل مباشر، ومراجعة الحفظ، وأدوات الصلاة في تطبيق واحد.",
+        indir: "حمّله من Google Play", kesfet: "اكتشف الميزات",
+        ozellikBaslik: "رحلتك مع القرآن في تطبيق واحد",
+        ozellikAlt: "من القراءة إلى الفهم، ومن الحفظ إلى الصلاة.",
+        ozellikler: [
+          ["📖", "الترجمة والقراءة العربية", "اقرأ آية بآية بالترجمة أو بالوضع العربي، وأكمل من حيث توقفت."],
+          ["🎯", "متابعة الختمة", "علّم الآيات التي قرأتها، وتابع تقدمك في الأجزاء والسور، واجمع نقاطك المعنوية."],
+          ["🔊", "الختمة الفائقة - تتبع الكلمات المباشر", "تابع الكلمة المميزة مباشرة أثناء تشغيل الصوت، وحرّر خريطة التدفق."],
+          ["🧠", "لوحة الحفظ", "أدر حالة حفظك وعدادات التكرار وتقدمك حسب السورة والآية."],
+          ["🕌", "أوقات الصلاة ولوحة الصلاة", "الأوقات حسب موقعك؛ دليل الصلاة والأدعية والسور المقروءة في الصلاة."],
+          ["⭐", "المفضلة والاختصارات", "أضف الآيات إلى المفضلة وعُد إلى آخر موضع بلمسة واحدة."],
+          ["🌍", "ثلاث لغات", "التركية والإنجليزية والعربية؛ والنص العربي يُقرأ من اليمين إلى اليسار."],
+          ["📥", "بدون اتصال", "اقرأ بدون إنترنت بفضل الصوتيات المنزّلة والتخزين المحلي."]
+        ],
+        nasilBaslik: "كيف يعمل؟",
+        nasilAlt: "ابدأ القراءة في ثلاث خطوات.",
+        adimlar: [
+          ["اختر القارئ", "اختر القارئ من لوحة الحفظ للصوت والقراءة."],
+          ["حدّد وضعك", "وضع التتبع العربي أو الترجمة أو الحفظ."],
+          ["اقرأ وتقدّم", "علّم الآيات وتابع ختمتك وحفظك ونقاطك."]
+        ],
+        sssBaslik: "الأسئلة الشائعة",
+        sss: [
+          ["هل التطبيق مجاني؟", "التطبيق خالٍ من الإعلانات ويُستخدم بترخيص."],
+          ["هل يحتاج الصوت إلى إنترنت؟", "بعد تنزيله مرة واحدة يمكنك الاستماع دون اتصال."],
+          ["أين تُحفظ بياناتي؟", "بيانات الترخيص والحساب على خوادم آمنة؛ وبيانات القراءة والإعدادات على جهازك."],
+          ["ما اللغات المدعومة؟", "التركية والإنجليزية والعربية."]
+        ],
+        iletisim: "التواصل", telif: "© 2026 ختم مآل · جميع الحقوق محفوظة."
       }
     };
 
-    function setLang(lang) {
-      const t = translations[lang];
-      document.documentElement.lang = t.lang;
-      document.documentElement.dir = t.dir;
-      document.title = t.title;
-      document.getElementById("title").textContent = t.title;
-      document.getElementById("desc").textContent = t.desc;
-      document.getElementById("contact-label").textContent = t.contactLabel;
-      document.getElementById("privacy-link").textContent = t.privacyText;
+    function dilSec(kod) {
+      const t = ICERIK[kod] || ICERIK.tr;
+      document.documentElement.lang = t.dil;
+      document.documentElement.dir = t.yon;
+      try { localStorage.setItem("tanitim_dil", kod); } catch (e) {}
 
-      document.querySelectorAll(".lang-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.lang === lang);
+      document.title = t.marka + " - Kur'an Hatim & Meal";
+      document.getElementById("marka").textContent = t.marka;
+      document.getElementById("heroBaslik").textContent = t.heroBaslik;
+      document.getElementById("heroAciklama").textContent = t.heroAciklama;
+      document.getElementById("indirBtn").textContent = t.indir;
+      document.getElementById("kesfetBtn").textContent = t.kesfet;
+      document.getElementById("ozellikBaslik").textContent = t.ozellikBaslik;
+      document.getElementById("ozellikAlt").textContent = t.ozellikAlt;
+      document.getElementById("nasilBaslik").textContent = t.nasilBaslik;
+      document.getElementById("nasilAlt").textContent = t.nasilAlt;
+      document.getElementById("sssBaslik").textContent = t.sssBaslik;
+      document.getElementById("gizlilikUst").textContent = t.gizlilik;
+      document.getElementById("gizlilikAlt").textContent = t.gizlilik;
+      document.getElementById("iletisimAlt").textContent = t.iletisim;
+      document.getElementById("telif").textContent = t.telif;
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const anahtar = el.getAttribute("data-i18n");
+        if (t[anahtar]) el.textContent = t[anahtar];
       });
+
+      // Özellik kartları
+      document.getElementById("ozellikKartlari").innerHTML = t.ozellikler.map(o =>
+        `<article class="kart"><div class="ikon">${o[0]}</div><h3>${o[1]}</h3><p>${o[2]}</p></article>`
+      ).join("");
+
+      // Adımlar
+      document.getElementById("adimKartlari").innerHTML = t.adimlar.map(a =>
+        `<div class="adim"><h3>${a[0]}</h3><p>${a[1]}</p></div>`
+      ).join("");
+
+      // SSS
+      document.getElementById("sssListesi").innerHTML = t.sss.map(s =>
+        `<details><summary>${s[0]}</summary><p>${s[1]}</p></details>`
+      ).join("");
+
+      document.querySelectorAll(".dil-btn").forEach(btn =>
+        btn.classList.toggle("active", btn.dataset.lang === kod)
+      );
     }
+
+    // Başlangıç dili: ?lang= parametresi → kayıtlı tercih → tarayıcı dili → Türkçe
+    (function () {
+      const parametre = new URLSearchParams(location.search).get("lang");
+      let kayitli = null;
+      try { kayitli = localStorage.getItem("tanitim_dil"); } catch (e) {}
+      const tarayici = (navigator.language || "tr").slice(0, 2);
+      const aday = parametre || kayitli || tarayici;
+      dilSec(["tr", "en", "ar"].includes(aday) ? aday : "tr");
+    })();
   </script>
 </body>
 </html>
