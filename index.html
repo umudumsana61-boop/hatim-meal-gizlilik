@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hatim Meal - Kur'an Hatim & Meal</title>
+  <title>Kuran Hatim Meal - Kur'an Hatim & Meal</title>
   <meta name="description" content="Hatim Meal: Quran reading, translation, khatm tracking, memorization and prayer times in one app.">
   <meta name="theme-color" content="#0f3d2e">
   <meta name="robots" content="index,follow">
@@ -35,6 +35,8 @@
       --golge: 0 10px 30px rgba(15, 61, 46, .10);
     }
     * { box-sizing: border-box; }
+    /* Her iki sayfa da %15 uzaklaştırılmış (zoom-out) görünümde. */
+    body { zoom: 0.85; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, sans-serif;
@@ -161,7 +163,7 @@
   <!-- ÜST BAR: dil seçimi + gizlilik erişimi -->
   <header class="ust">
     <div class="ust-ic">
-      <span class="marka"><span class="nokta"></span><span id="marka">Hatim Meal</span></span>
+      <span class="marka"><span class="nokta"></span><span id="marka">Kuran Hatim Meal</span></span>
       <div class="dil-bar">
         <button class="dil-btn active" data-lang="tr" onclick="dilSec('tr')">Türkçe</button>
         <button class="dil-btn" data-lang="en" onclick="dilSec('en')">English</button>
@@ -229,7 +231,7 @@
     // Not: Mağaza bağlantısı yayınlanınca gerçek Play adresiyle değiştirilebilir.
     const ICERIK = {
       tr: {
-        dil: "tr", yon: "ltr", marka: "Hatim Meal",
+        dil: "tr", yon: "ltr", marka: "Kuran Hatim Meal",
         navOzellik: "Özellikler", navNasil: "Nasıl Çalışır", navSss: "SSS",
         gizlilik: "Gizlilik Politikası",
         heroBaslik: "Kur'an'ı oku, anla, hatmini takip et",
