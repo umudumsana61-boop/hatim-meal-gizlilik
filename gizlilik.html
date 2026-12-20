@@ -111,7 +111,7 @@
 <body>
   <header class="ust">
     <div class="ust-ic">
-      <a class="marka" href="index.html"><span class="nokta"></span>Hatim Meal</a>
+      <a class="marka" href="index.html"><span class="nokta"></span><span id="marka">Hatim Meal</span></a>
       <div class="dil-bar">
         <button class="dil-btn active" data-lang="tr" onclick="dilSec('tr')">Türkçe</button>
         <button class="dil-btn" data-lang="en" onclick="dilSec('en')">English</button>
@@ -125,8 +125,8 @@
 
   <div class="hero">
     <div class="susleme">۩</div>
-    <h1>Gizlilik Politikası</h1>
-    <p>Privacy Policy · سياسة الخصوصية</p>
+    <h1 id="heroBaslik">Gizlilik Politikası</h1>
+    <p id="heroAlt">Hesap, lisans ve okuma verileriniz hakkında</p>
   </div>
 
   <main>
@@ -165,11 +165,11 @@
       </section>
 
       <section id="en" lang="en" dir="ltr" style="display:none">
-        <h1>Hatim Meal - Privacy Policy</h1>
+        <h1>Quran Khatm &amp; Translation - Privacy Policy</h1>
         <p class="guncelleme"><strong>Last updated:</strong> October 31, 2026</p>
 
         <h2>1. Introduction</h2>
-        <p>At Hatim Meal we care about our users' privacy and data security. This policy explains what data our app collects and how it is used.</p>
+        <p>At Quran Khatm &amp; Translation we care about our users' privacy and data security. This policy explains what data our app collects and how it is used.</p>
 
         <h2>2. Data Collected</h2>
         <ul>
@@ -198,10 +198,10 @@
 
       <section id="ar" lang="ar" dir="rtl" style="display:none">
         <h1>حتم مآل - سياسة الخصوصية</h1>
-        <p class="guncelleme"><strong>آخر تحديث:</strong> 31 أكتوبر 2026</p>
+        <p class="guncelleme"><strong>آخر تحديث:</strong> ٣١ أكتوبر ٢٠٢٦</p>
 
         <h2>١. مقدمة</h2>
-        <p>في Hatim Meal نهتم بخصوصية مستخدمينا وأمان بياناتهم. توضح هذه السياسة البيانات التي يجمعها تطبيقنا وكيفية استخدامها.</p>
+        <p>في حتم مآل نهتم بخصوصية مستخدمينا وأمان بياناتهم. توضح هذه السياسة البيانات التي يجمعها تطبيقنا وكيفية استخدامها.</p>
 
         <h2>٢. البيانات التي نجمعها</h2>
         <ul>
@@ -246,8 +246,20 @@
   </footer>
 
   <script>
+    // Uygulama adı ve sayfa başlığı dile göre gösterilir.
+    const MARKA = { tr: "Hatim Meal", en: "Quran Khatm & Translation", ar: "ختم القرآن والترجمة" };
+    const HERO = { tr: "Gizlilik Politikası", en: "Privacy Policy", ar: "سياسة الخصوصية" };
+    const HERO_ALT = {
+      tr: "Hesap, lisans ve okuma verileriniz hakkında",
+      en: "About your account, license and reading data",
+      ar: "حول حسابك وترخيصك وبيانات القراءة"
+    };
+
     function dilSec(kod) {
       document.documentElement.lang = kod;
+      document.getElementById('marka').textContent = MARKA[kod] || MARKA.tr;
+      document.getElementById('heroBaslik').textContent = HERO[kod] || HERO.tr;
+      document.getElementById('heroAlt').textContent = HERO_ALT[kod] || HERO_ALT.tr;
       document.documentElement.dir = kod === 'ar' ? 'rtl' : 'ltr';
       document.querySelectorAll('section[id]').forEach(s => { s.style.display = (s.id === kod) ? '' : 'none'; });
       document.querySelectorAll('[data-dil]').forEach(e => { e.style.display = (e.getAttribute('data-dil') === kod) ? '' : 'none'; });
