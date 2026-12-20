@@ -143,6 +143,37 @@
       text-align: center; color: var(--soluk); font-size: 14px;
     }
     footer .satir { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 8px; }
+    /* İndirme onayı ve kısa bilgi (toast) */
+    .perde {
+      position: fixed; inset: 0; z-index: 50;
+      background: rgba(8, 37, 27, .55);
+      display: none; place-items: center; padding: 20px;
+    }
+    .onay {
+      background: var(--kart); color: var(--metin);
+      max-width: 440px; width: 100%;
+      border-radius: 16px; padding: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
+    }
+    .onay h3 { margin: 0 0 10px; color: var(--yesil-koyu); }
+    .onay p { margin: 0 0 10px; color: var(--soluk); font-size: 14.5px; }
+    .onay .dosya {
+      background: rgba(27, 94, 32, .07);
+      border: 1px dashed rgba(27, 94, 32, .35);
+      border-radius: 8px; padding: 8px 10px;
+      color: var(--yesil-koyu); font-weight: 700; font-size: 13.5px;
+      word-break: break-all;
+    }
+    .onay-butonlar { display: flex; gap: 10px; margin-top: 16px; }
+    .onay-butonlar .btn { flex: 1; justify-content: center; border: none; cursor: pointer; }
+    .toast {
+      position: fixed; left: 50%; bottom: 28px;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f3d2e; color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none;
+      transition: opacity .25s, transform .25s; z-index: 60;
+    }
+    .toast.goster { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 
   <!-- Yapısal veri: mağaza aramalarında uygulama bilgisi -->
@@ -187,6 +218,7 @@
     <p id="heroAciklama"></p>
     <div class="cta">
       <a class="btn btn-birincil" id="indirBtn" href="https://play.google.com/store/apps/details?id=com.islamic.hatimmeal" target="_blank" rel="noopener"></a>
+      <a class="btn btn-ikincil" id="iosBtn" href="#" onclick="return false;"></a>
       <a class="btn btn-ikincil" id="masustuBtn" href="https://github.com/umudumsana61-boop/hatim-meal-desktop_indir/releases/latest" target="_blank" rel="noopener"></a>
       <a class="btn btn-ikincil" id="kesfetBtn" href="#ozellikler"></a>
     </div>
@@ -230,8 +262,26 @@
     <div id="telif"></div>
   </footer>
 
+  <!-- Masaüstü indirme onayı -->
+  <div id="onayPerde" class="perde" role="presentation">
+    <div class="onay" role="dialog" aria-modal="true" aria-labelledby="onayBaslik">
+      <h3 id="onayBaslik"></h3>
+      <p id="onayMetin"></p>
+      <p class="dosya" id="onayDosya"></p>
+      <div class="onay-butonlar">
+        <button class="btn btn-birincil" id="onayGit"></button>
+        <button class="btn btn-ikincil" id="onayIptal" style="background:#f3f4f6;color:#1f2937;border:1px solid #e5e7eb;"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kısa bilgi -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <script>
     // Not: Mağaza bağlantısı yayınlanınca gerçek Play adresiyle değiştirilebilir.
+    const MASAUSTU_SURUM = "1.0.0.0";
+    let aktifDil = "tr";
     const ICERIK = {
       tr: {
         dil: "tr", yon: "ltr", marka: "Kuran Hatim Meal",
@@ -239,7 +289,7 @@
         gizlilik: "Gizlilik Politikası", sartlar: "Hizmet Şartları",
         heroBaslik: "Kur'an'ı oku, anla, hatmini takip et",
         heroAciklama: "Hatim Meal; meal ve Arapça okuma, hatim takibi, canlı kelime takibi, ezber çalışması ve namaz araçlarını tek uygulamada birleştirir.",
-        indir: "Google Play'den İndir", masustu: "Windows için İndir", kesfet: "Özellikleri Keşfet",
+        indir: "Google Play'den İndir", masustu: "Windows için İndir", kesfet: "Özellikleri Keşfet", ios: "iOS için İndir", yakinda: "Yakında!", masustuBaslik: "Masaüstü Kurulumu", masustuBilgi: "Açılan siteden ilgili dosyayı indirerek kurulumu gerçekleştirin. İndirilecek dosya:", git: "Git", iptal: "İptal",
         ozellikBaslik: "Tek uygulamada Kur'an yolculuğu",
         ozellikAlt: "Okumaktan anlamaya, ezberden namaza kadar her adım yanında.",
         ozellikler: [
@@ -274,7 +324,7 @@
         gizlilik: "Privacy Policy", sartlar: "Terms of Service",
         heroBaslik: "Read, understand and track your Quran completion",
         heroAciklama: "Hatim Meal brings together translation and Arabic reading, khatm tracking, live word tracking, memorization and prayer tools in one app.",
-        indir: "Get it on Google Play", masustu: "Download for Windows", kesfet: "Explore features",
+        indir: "Get it on Google Play", masustu: "Download for Windows", kesfet: "Explore features", ios: "Download for iOS", yakinda: "Coming soon!", masustuBaslik: "Desktop Installation", masustuBilgi: "Download the relevant file from the page that opens and complete the installation. File to download:", git: "Go", iptal: "Cancel",
         ozellikBaslik: "Your Quran journey in one app",
         ozellikAlt: "From reading to understanding, from memorization to prayer.",
         ozellikler: [
@@ -309,7 +359,7 @@
         gizlilik: "سياسة الخصوصية", sartlar: "شروط الاستخدام",
         heroBaslik: "اقرأ القرآن وتفهّمه وتابع ختمتك",
         heroAciklama: "يجمع تطبيق ختم مآل بين قراءة القرآن والترجمة، ومتابعة الختمة، وتتبع الكلمات بشكل مباشر، ومراجعة الحفظ، وأدوات الصلاة في تطبيق واحد.",
-        indir: "حمّله من Google Play", masustu: "تنزيل لنظام Windows", kesfet: "اكتشف الميزات",
+        indir: "حمّله من Google Play", masustu: "تنزيل لنظام Windows", kesfet: "اكتشف الميزات", ios: "تنزيل لنظام iOS", yakinda: "قريبًا!", masustuBaslik: "تثبيت سطح المكتب", masustuBilgi: "نزّل الملف من الصفحة التي ستُفتح وأكمل التثبيت. الملف المطلوب تنزيله:", git: "انتقال", iptal: "إلغاء",
         ozellikBaslik: "رحلتك مع القرآن في تطبيق واحد",
         ozellikAlt: "من القراءة إلى الفهم، ومن الحفظ إلى الصلاة.",
         ozellikler: [
@@ -369,6 +419,8 @@
       document.getElementById("heroAciklama").textContent = t.heroAciklama;
       document.getElementById("indirBtn").textContent = t.indir;
       document.getElementById("masustuBtn").textContent = t.masustu;
+      document.getElementById("iosBtn").textContent = t.ios;
+      aktifDil = kod;
       document.getElementById("kesfetBtn").textContent = t.kesfet;
       document.getElementById("ozellikBaslik").textContent = t.ozellikBaslik;
       document.getElementById("ozellikAlt").textContent = t.ozellikAlt;
@@ -416,6 +468,30 @@
       const aday = parametre || kayitli || tarayici;
       dilSec(["tr", "en", "ar"].includes(aday) ? aday : "tr");
     })();
-  </script>
+  
+    // Masaüstü indirme onayı ve iOS "yakında" bilgisi
+    document.getElementById("masustuBtn").addEventListener("click", function (e) {
+      e.preventDefault();
+      const t = ICERIK[aktifDil] || ICERIK.tr;
+      document.getElementById("onayBaslik").textContent = t.masustuBaslik;
+      document.getElementById("onayMetin").textContent = t.masustuBilgi;
+      document.getElementById("onayDosya").textContent = "HatimMeal-Kurulum-" + MASAUSTU_SURUM + ".exe";
+      document.getElementById("onayGit").textContent = t.git;
+      document.getElementById("onayIptal").textContent = t.iptal;
+      document.getElementById("onayPerde").style.display = "grid";
+    });
+    document.getElementById("onayIptal").addEventListener("click", function () {
+      document.getElementById("onayPerde").style.display = "none";
+    });
+    document.getElementById("onayGit").addEventListener("click", function () {
+      window.location.href = document.getElementById("masustuBtn").getAttribute("href");
+    });
+    document.getElementById("iosBtn").addEventListener("click", function () {
+      const t = ICERIK[aktifDil] || ICERIK.tr;
+      const toast = document.getElementById("toast");
+      toast.textContent = t.yakinda;
+      toast.classList.add("goster");
+      setTimeout(function () { toast.classList.remove("goster"); }, 1800);
+    });  </script>
 </body>
 </html>
