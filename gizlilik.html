@@ -1,237 +1,269 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hatim Meal - Gizlilik Politikası / Privacy Policy / سياسة الخصوصية</title>
 
   <meta name="google-site-verification" content="sfG-9ERENWfMuoB3va9Tzy-d9YWuy2DzqBYGCBV6sMY" />
+  <meta name="theme-color" content="#0f3d2e">
 
   <style>
+    :root {
+      --yesil: #1b5e20;
+      --yesil-koyu: #0f3d2e;
+      --altin: #d4af37;
+      --kagit: #fbf7ee;
+      --kart: #ffffff;
+      --metin: #1f2937;
+      --soluk: #6b7280;
+      --cizgi: #e5e7eb;
+      --golge: 0 10px 30px rgba(15, 61, 46, .10);
+    }
+    * { box-sizing: border-box; }
     body {
-      background-color: #f0f2f5;
-      color: #1f2937;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      line-height: 1.7;
       margin: 0;
-      padding: 24px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, sans-serif;
+      color: var(--metin);
+      background: var(--kagit);
+      line-height: 1.7;
     }
-    .sayfa {
-      max-width: 800px;
-      margin: 0 auto;
-      background-color: #ffffff;
-      padding: 48px 56px;
-      border-radius: 8px;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    [dir="rtl"] body { font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", sans-serif; }
+    a { color: var(--yesil); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ---- Üst bar (tanıtım sayfasıyla aynı) ---- */
+    header.ust {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(251, 247, 238, .92);
+      border-bottom: 1px solid var(--cizgi);
     }
-    h1 {
-      font-size: 26px;
-      color: #111827;
-      margin-top: 0;
-      margin-bottom: 8px;
-      border-bottom: 2px solid #e5e7eb;
-      padding-bottom: 12px;
+    .ust-ic {
+      max-width: 1080px; margin: 0 auto; padding: 10px 20px;
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
     }
-    .guncelleme {
-      color: #6b7280;
-      font-size: 14px;
-      margin-bottom: 28px;
+    .marka { font-weight: 800; font-size: 18px; color: var(--yesil); display: flex; align-items: center; gap: 8px; }
+    .marka .nokta { width: 10px; height: 10px; border-radius: 50%; background: var(--altin); display: inline-block; }
+    nav.linkler { display: flex; gap: 14px; margin-inline-start: auto; flex-wrap: wrap; align-items: center; }
+    nav.linkler a { color: var(--metin); font-weight: 600; font-size: 14px; }
+    .dil-bar { display: flex; gap: 6px; direction: ltr; }
+    .dil-btn {
+      border: 1px solid var(--cizgi); background: #fff; color: #333;
+      padding: 4px 12px; border-radius: 999px; cursor: pointer; font-size: 13px;
+      transition: .2s;
     }
-    h2 {
+    .dil-btn.active { background: var(--yesil); color: #fff; border-color: var(--yesil); }
+
+    /* ---- Hero ---- */
+    .hero {
+      background: radial-gradient(1200px 400px at 50% -10%, #2e7d32 0%, var(--yesil-koyu) 55%, #08251b 100%);
+      color: #fff; text-align: center; padding: 46px 20px 40px;
+    }
+    .hero .susleme { color: var(--altin); letter-spacing: 6px; font-size: 20px; margin-bottom: 6px; }
+    .hero h1 { margin: 0 0 6px; font-size: clamp(24px, 4vw, 34px); font-weight: 900; }
+    .hero p { margin: 0; color: rgba(255,255,255,.8); font-size: 15px; }
+
+    /* ---- İçerik kartı ---- */
+    main { max-width: 900px; margin: -22px auto 40px; padding: 0 20px; }
+    .icerik {
+      background: var(--kart);
+      border: 1px solid var(--cizgi);
+      border-radius: 18px;
+      box-shadow: var(--golge);
+      padding: 34px 40px 40px;
+    }
+    .icerik h1 {
+      font-size: 24px;
+      color: var(--yesil-koyu);
+      margin: 0 0 4px;
+    }
+    .guncelleme { color: var(--soluk); font-size: 14px; margin: 0 0 22px; }
+    .icerik h2 {
       font-size: 18px;
-      color: #111827;
+      color: var(--yesil-koyu);
       margin-top: 26px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--cizgi);
     }
-    p {
-      margin-top: 0;
-      margin-bottom: 14px;
+    .icerik p { margin: 8px 0 14px; }
+    .icerik ul { margin: 8px 0 16px; padding-inline-start: 24px; }
+    .icerik li { margin-bottom: 8px; }
+    .icerik code { background: rgba(27,94,32,.08); padding: 1px 5px; border-radius: 4px; }
+    section[dir="rtl"] { text-align: right; }
+    section[dir="rtl"] ul { padding-inline-start: 0; padding-inline-end: 24px; }
+
+    /* ---- Alt bilgi ---- */
+    footer {
+      border-top: 1px solid var(--cizgi); padding: 26px 20px;
+      text-align: center; color: var(--soluk); font-size: 14px;
     }
-    ul {
-      margin-top: 6px;
-      margin-bottom: 16px;
-      padding-left: 24px;
-    }
-    li {
-      margin-bottom: 10px;
-    }
-    .alt-bilgi {
-      margin-top: 36px;
-      padding-top: 20px;
-      border-top: 1px solid #e5e7eb;
-    }
-    .ayet-vurgu {
-      font-weight: 700;
-      color: #0f5132;
-      margin-bottom: 14px;
-    }
-    a {
-      color: #1d4ed8;
-      text-decoration: none;
-    }
-    a:hover {
-      text-decoration: underline;
-    }
-    section[dir="rtl"], p[dir="rtl"] {
-      text-align: right;
-    }
-    section[dir="rtl"] ul {
-      padding-left: 0;
-      padding-right: 24px;
-    }
+    footer .satir { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 8px; }
+    .alt-bilgi { margin: 8px auto 0; max-width: 700px; }
+    .ayet-vurgu { font-weight: 700; color: #0f5132; margin-bottom: 10px; }
+
     @media (max-width: 600px) {
-      .sayfa {
-        padding: 28px 20px;
-      }
+      .icerik { padding: 24px 18px 30px; }
     }
   </style>
 </head>
-    <script>
-    function aktifDil() {
-      var h = (location.hash || '').replace('#', '');
-      if (['tr', 'en', 'ar'].indexOf(h) !== -1) return h;
-      var d = (navigator.language || 'tr').slice(0, 2);
-      return ['tr', 'en', 'ar'].indexOf(d) !== -1 ? d : 'tr';
-    }
-    function uygula() {
-      var dil = aktifDil();
-      document.querySelectorAll('section[id]').forEach(function (s) {
-        s.style.display = (s.id === dil) ? '' : 'none';
-      });
-      document.querySelectorAll('[data-dil]').forEach(function (e) {
-        e.style.display = (e.getAttribute('data-dil') === dil) ? '' : 'none';
-      });
-    }
-    window.addEventListener('hashchange', uygula);
-    window.addEventListener('DOMContentLoaded', uygula);
-  </script>
 <body>
-  <div class="sayfa">
-    <p style="text-align:center; font-size:13px;">
-      <a href="#tr">Türkçe</a> &nbsp;·&nbsp;
-      <a href="#en">English</a> &nbsp;·&nbsp;
-      <a href="#ar">العربية</a>
-    </p>
-
-    <section id="tr" lang="tr">
-      <h1>Hatim Meal - Gizlilik Politikası</h1>
-      <p class="guncelleme"><strong>Son Güncelleme:</strong> 31 Ekim 2026</p>
-
-      <h2>1. Giriş</h2>
-      <p>Hatim Meal ekibi olarak kullanıcılarımızın gizliliğine ve verilerinin güvenliğine büyük önem veriyoruz. Bu gizlilik politikası, uygulamamızın hangi verileri topladığını ve nasıl kullanıldığını açıklar.</p>
-
-      <h2>2. Toplanan Veriler</h2>
-      <p>Uygulamamız, lisans yönetimi ve kullanıcı senkronizasyonu sağlamak amacıyla aşağıdaki verileri toplamaktadır:</p>
-      <ul>
-        <li><strong>E-posta Adresi ve Ad Soyad Bilgisi:</strong> Google Giriş (Google Sign-In) üzerinden kullanıcıyı tanımak ve lisans haklarını korumak amacıyla e-posta adresiniz sunucularımıza kaydedilir. Ad ve Soyad bilgisini Lisans Ödeme yapan kullanıcıları teyit etmek amaçlı kullanılır ardından bu bilgiler belirli aralıklarla silinir.</li>
-        <li><strong>Cihaz Bilgileri:</strong> Uygulama içi ayarların (yazı boyutu, tema seçimi, okuma kaldığı yer) cihazınızda saklanması amacıyla yerel hafıza (SharedPreferences/Database) kullanılır.</li>
-        <li><strong>Konum Verileri (Yaklaşık Konum):</strong> Namaz vakitlerini bulunduğunuz coğrafi bölgeye göre doğru bir şekilde hesaplayabilmek için cihazınızın konum verilerine (yalnızca uygulama açıkken) erişim talep edilir.</li>
-      </ul>
-
-      <h2>3. Verilerin Kullanımı ve İşlenmesi</h2>
-      <ul>
-        <li>Toplanan e-posta adresleri sadece lisans doğrulama işlemi için kullanılır.</li>
-        <li>Verileriniz asla üçüncü taraflarla paylaşılmaz veya reklam amaçlı kullanılmaz.</li>
-        <li>Uygulamamız tamamen <strong>reklamsızdır</strong> ve lisans alınarak kullanılmalıdır.</li>
-        <li><strong>Konum Verisi İşlenmesi:</strong> Konum verileriniz sadece cihazınızda anlık olarak <strong>(namaz vakitleri hesaplanırken)</strong> işlenir. Arka planda takip <strong>yapılmaz</strong>, sunucularımıza kaydedilmez ve üçüncü şahıslara aktarılmaz. Kullanıcı dilediği zaman cihaz ayarlarından konum iznini geri çekebilir.</li>
-      </ul>
-
-      <h2>4. Foreground Service (Arka Plan Hizmeti)</h2>
-      <p>Uygulamamız, Kur'an-ı Kerim ses dosyalarını oynatmak için <code>mediaPlayback</code> türünde bir ön plan hizmeti kullanır. Bu hizmet, kullanıcı ekranı kapattığında sesin kesilmemesini sağlar ve kullanıcıya bildirim paneli üzerinden kontrol imkanı sunar. Uygulamamıza Bildirim izni vermeniz bu yüzden gereklidir.</p>
-
-      <h2>5. Veri Güvenliği</h2>
-      <p>Kullanıcı verileri, yetkisiz erişimi engellemek amacıyla güvenli sunucularda (Google altyapısı) mühürlenmiş şekilde saklanmaktadır.</p>
-
-      <h2>6. İletişim</h2>
-      <p>Gizlilik politikamız hakkında sorularınız için bizimle <a href="mailto:gunerwithshop@gmail.com">gunerwithshop@gmail.com</a> üzerinden iletişime geçebilirsiniz. Geri bildirimlerinizi bekleriz. Kuran ile kalın.</p>
-    </section>
-
-    <section id="en" lang="en" dir="ltr" style="margin-top:40px; padding-top:24px; border-top:1px solid #e5e7eb;">
-      <h1>Hatim Meal - Privacy Policy</h1>
-      <p class="guncelleme"><strong>Last updated:</strong> October 31, 2026</p>
-
-      <h2>1. Introduction</h2>
-      <p>At Hatim Meal we care about our users' privacy and data security. This policy explains what data our app collects and how it is used.</p>
-
-      <h2>2. Data Collected</h2>
-      <ul>
-        <li><strong>Email address and full name:</strong> With Google Sign-In, your email is stored on our servers to identify you and protect your license. Name and surname are used to verify users who purchase a license and are deleted periodically afterwards.</li>
-        <li><strong>Device information:</strong> Local storage (SharedPreferences/Database) keeps your in-app settings (font size, theme, last reading position) on your device.</li>
-        <li><strong>Location (approximate):</strong> Requested (only while the app is open) to calculate prayer times for your region accurately.</li>
-      </ul>
-
-      <h2>3. Use and Processing of Data</h2>
-      <ul>
-        <li>Collected emails are used only for license verification.</li>
-        <li>Your data is never shared with third parties or used for advertising.</li>
-        <li>The app is completely <strong>ad-free</strong> and must be used with a license.</li>
-        <li><strong>Location:</strong> processed only on your device, momentarily, while prayer times are calculated. No background tracking, no server storage, no third-party transfer. You can revoke the permission anytime from device settings.</li>
-      </ul>
-
-      <h2>4. Foreground Service</h2>
-      <p>The app uses a <code>mediaPlayback</code> foreground service to play Quran audio, so sound continues with the screen off and can be controlled from the notification panel. Notification permission is therefore required.</p>
-
-      <h2>5. Data Security</h2>
-      <p>User data is stored sealed on secure servers (Google infrastructure) to prevent unauthorized access.</p>
-
-      <h2>6. Contact</h2>
-      <p>For questions about this policy, email <a href="mailto:gunerwithshop@gmail.com">gunerwithshop@gmail.com</a>. Stay with the Quran.</p>
-    </section>
-
-    <section id="ar" lang="ar" dir="rtl" style="margin-top:40px; padding-top:24px; border-top:1px solid #e5e7eb;">
-      <h1>حتم مآل - سياسة الخصوصية</h1>
-      <p class="guncelleme"><strong>آخر تحديث:</strong> 31 أكتوبر 2026</p>
-
-      <h2>١. مقدمة</h2>
-      <p>في Hatim Meal نهتم بخصوصية مستخدمينا وأمان بياناتهم. توضح هذه السياسة البيانات التي يجمعها تطبيقنا وكيفية استخدامها.</p>
-
-      <h2>٢. البيانات التي نجمعها</h2>
-      <ul>
-        <li><strong>البريد الإلكتروني والاسم الكامل:</strong> عبر تسجيل الدخول بحساب Google يُحفظ بريدك على خوادمنا للتعرف عليك وحماية حقوق ترخيصك. ويُستخدم الاسم واللقب لتأكيد من يدفع مقابل الترخيص ثم تُحذف دوريًا.</li>
-        <li><strong>معلومات الجهاز:</strong> يُستخدم التخزين المحلي (SharedPreferences/Database) لحفظ إعدادات التطبيق (حجم الخط، السمة، آخر موضع قراءة) على جهازك.</li>
-        <li><strong>الموقع (تقريبي):</strong> يُطلب (أثناء فتح التطبيق فقط) لحساب أوقات الصلاة بدقة لمنطقتك.</li>
-      </ul>
-
-      <h2>٣. استخدام البيانات ومعالجتها</h2>
-      <ul>
-        <li>تُستخدم عناوين البريد المجمعة للتحقق من الترخيص فقط.</li>
-        <li>لا تُشارك بياناتك مع أطراف ثالثة ولا تُستخدم للإعلانات.</li>
-        <li>التطبيق خالٍ تمامًا من الإعلانات ويجب استخدامه بترخيص.</li>
-        <li><strong>الموقع:</strong> تتم المعالجة على جهازك فقط وفي اللحظة أثناء حساب أوقات الصلاة. لا تتبع في الخلفية ولا حفظ على الخوادم ولا نقل لأطراف ثالثة. ويمكنك إلغاء الإذن من إعدادات الجهاز في أي وقت.</li>
-      </ul>
-
-      <h2>٤. خدمة المقدمة (Foreground Service)</h2>
-      <p>يستخدم التطبيق خدمة مقدمة من نوع <code>mediaPlayback</code> لتشغيل صوت القرآن، فيستمر الصوت عند إغلاق الشاشة ويمكن التحكم عبر لوحة الإشعارات. لذلك يلزم إذن الإشعارات.</p>
-
-      <h2>٥. أمان البيانات</h2>
-      <p>تُحفظ بيانات المستخدم مختومةً على خوادم آمنة (البنية التحتية لـ Google) لمنع الوصول غير المصرح به.</p>
-
-      <h2>٦. التواصل</h2>
-      <p>للاستفسار: <a href="mailto:gunerwithshop@gmail.com">gunerwithshop@gmail.com</a>. ابقَ مع القرآن.</p>
-    </section>
-
-        <div class="alt-bilgi">
-      <div data-dil="tr">
-        <p class="ayet-vurgu">OKU YARADAN RABBİNİN ADIYLA / ALAK SURESİ - AYET: 1</p>
-        <ul>
-          <li><strong>Geliştirici:</strong> Abdulkadir GÜNER</li>
-          <li><strong>Konum:</strong> Türkiye</li>
-        </ul>
+  <header class="ust">
+    <div class="ust-ic">
+      <a class="marka" href="index.html"><span class="nokta"></span>Hatim Meal</a>
+      <div class="dil-bar">
+        <button class="dil-btn active" data-lang="tr" onclick="dilSec('tr')">Türkçe</button>
+        <button class="dil-btn" data-lang="en" onclick="dilSec('en')">English</button>
+        <button class="dil-btn" data-lang="ar" onclick="dilSec('ar')">العربية</button>
       </div>
-      <div data-dil="en" dir="ltr">
-        <p class="ayet-vurgu">RECITE IN THE NAME OF YOUR LORD WHO CREATED / SURAH AL-ALAQ - VERSE 1</p>
-        <ul>
-          <li><strong>Developer:</strong> Abdulkadir GÜNER</li>
-          <li><strong>Location:</strong> Turkey</li>
-        </ul>
-      </div>
-      <div data-dil="ar" dir="rtl">
-        <p class="ayet-vurgu">اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ / سورة العلق - الآية ١</p>
-        <ul>
-          <li><strong>المطوّر:</strong> عبد القادر غونر</li>
-          <li><strong>الموقع:</strong> تركيا</li>
-        </ul>
-      </div>
+      <nav class="linkler">
+        <a href="index.html">Ana Sayfa</a>
+      </nav>
     </div>
+  </header>
+
+  <div class="hero">
+    <div class="susleme">۩</div>
+    <h1>Gizlilik Politikası</h1>
+    <p>Privacy Policy · سياسة الخصوصية</p>
+  </div>
+
+  <main>
+    <div class="icerik">
+      <section id="tr" lang="tr">
+        <h1>Hatim Meal - Gizlilik Politikası</h1>
+        <p class="guncelleme"><strong>Son Güncelleme:</strong> 31 Ekim 2026</p>
+
+        <h2>1. Giriş</h2>
+        <p>Hatim Meal ekibi olarak kullanıcılarımızın gizliliğine ve verilerinin güvenliğine büyük önem veriyoruz. Bu gizlilik politikası, uygulamamızın hangi verileri topladığını ve nasıl kullanıldığını açıklar.</p>
+
+        <h2>2. Toplanan Veriler</h2>
+        <p>Uygulamamız, lisans yönetimi ve kullanıcı senkronizasyonu sağlamak amacıyla aşağıdaki verileri toplamaktadır:</p>
+        <ul>
+          <li><strong>E-posta Adresi ve Ad Soyad Bilgisi:</strong> Google Giriş (Google Sign-In) üzerinden kullanıcıyı tanımak ve lisans haklarını korumak amacıyla e-posta adresiniz sunucularımıza kaydedilir. Ad ve Soyad bilgisini Lisans Ödeme yapan kullanıcıları teyit etmek amaçlı kullanılır ardından bu bilgiler belirli aralıklarla silinir.</li>
+          <li><strong>Cihaz Bilgileri:</strong> Uygulama içi ayarların (yazı boyutu, tema seçimi, okuma kaldığı yer) cihazınızda saklanması amacıyla yerel hafıza (SharedPreferences/Database) kullanılır.</li>
+          <li><strong>Konum Verileri (Yaklaşık Konum):</strong> Namaz vakitlerini bulunduğunuz coğrafi bölgeye göre doğru bir şekilde hesaplayabilmek için cihazınızın konum verilerine (yalnızca uygulama açıkken) erişim talep edilir.</li>
+        </ul>
+
+        <h2>3. Verilerin Kullanımı ve İşlenmesi</h2>
+        <ul>
+          <li>Toplanan e-posta adresleri sadece lisans doğrulama işlemi için kullanılır.</li>
+          <li>Verileriniz asla üçüncü taraflarla paylaşılmaz veya reklam amaçlı kullanılmaz.</li>
+          <li>Uygulamamız tamamen <strong>reklamsızdır</strong> ve lisans alınarak kullanılmalıdır.</li>
+          <li><strong>Konum Verisi İşlenmesi:</strong> Konum verileriniz sadece cihazınızda anlık olarak <strong>(namaz vakitleri hesaplanırken)</strong> işlenir. Arka planda takip <strong>yapılmaz</strong>, sunucularımıza kaydedilmez ve üçüncü şahıslara aktarılmaz. Kullanıcı dilediği zaman cihaz ayarlarından konum iznini geri çekebilir.</li>
+        </ul>
+
+        <h2>4. Foreground Service (Arka Plan Hizmeti)</h2>
+        <p>Uygulamamız, Kur'an-ı Kerim ses dosyalarını oynatmak için <code>mediaPlayback</code> türünde bir ön plan hizmeti kullanır. Bu hizmet, kullanıcı ekranı kapattığında sesin kesilmemesini sağlar ve kullanıcıya bildirim paneli üzerinden kontrol imkanı sunar. Uygulamamıza Bildirim izni vermeniz bu yüzden gereklidir.</p>
+
+        <h2>5. Veri Güvenliği</h2>
+        <p>Kullanıcı verileri, yetkisiz erişimi engellemek amacıyla güvenli sunucularda (Google altyapısı) mühürlenmiş şekilde saklanmaktadır.</p>
+
+        <h2>6. İletişim</h2>
+        <p>Gizlilik politikamız hakkında sorularınız için bizimle <a href="mailto:gunerwithshop@gmail.com">gunerwithshop@gmail.com</a> üzerinden iletişime geçebilirsiniz. Geri bildirimlerinizi bekleriz. Kuran ile kalın.</p>
+      </section>
+
+      <section id="en" lang="en" dir="ltr" style="display:none">
+        <h1>Hatim Meal - Privacy Policy</h1>
+        <p class="guncelleme"><strong>Last updated:</strong> October 31, 2026</p>
+
+        <h2>1. Introduction</h2>
+        <p>At Hatim Meal we care about our users' privacy and data security. This policy explains what data our app collects and how it is used.</p>
+
+        <h2>2. Data Collected</h2>
+        <ul>
+          <li><strong>Email address and full name:</strong> With Google Sign-In, your email is stored on our servers to identify you and protect your license. Name and surname are used to verify users who purchase a license and are deleted periodically afterwards.</li>
+          <li><strong>Device information:</strong> Local storage (SharedPreferences/Database) keeps your in-app settings (font size, theme, last reading position) on your device.</li>
+          <li><strong>Location (approximate):</strong> Requested (only while the app is open) to calculate prayer times for your region accurately.</li>
+        </ul>
+
+        <h2>3. Use and Processing of Data</h2>
+        <ul>
+          <li>Collected emails are used only for license verification.</li>
+          <li>Your data is never shared with third parties or used for advertising.</li>
+          <li>The app is completely <strong>ad-free</strong> and must be used with a license.</li>
+          <li><strong>Location:</strong> processed only on your device, momentarily, while prayer times are calculated. No background tracking, no server storage, no third-party transfer. You can revoke the permission anytime from device settings.</li>
+        </ul>
+
+        <h2>4. Foreground Service</h2>
+        <p>The app uses a <code>mediaPlayback</code> foreground service to play Quran audio, so sound continues with the screen off and can be controlled from the notification panel. Notification permission is therefore required.</p>
+
+        <h2>5. Data Security</h2>
+        <p>User data is stored sealed on secure servers (Google infrastructure) to prevent unauthorized access.</p>
+
+        <h2>6. Contact</h2>
+        <p>For questions about this policy, email <a href="mailto:gunerwithshop@gmail.com">gunerwithshop@gmail.com</a>. Stay with the Quran.</p>
+      </section>
+
+      <section id="ar" lang="ar" dir="rtl" style="display:none">
+        <h1>حتم مآل - سياسة الخصوصية</h1>
+        <p class="guncelleme"><strong>آخر تحديث:</strong> 31 أكتوبر 2026</p>
+
+        <h2>١. مقدمة</h2>
+        <p>في Hatim Meal نهتم بخصوصية مستخدمينا وأمان بياناتهم. توضح هذه السياسة البيانات التي يجمعها تطبيقنا وكيفية استخدامها.</p>
+
+        <h2>٢. البيانات التي نجمعها</h2>
+        <ul>
+          <li><strong>البريد الإلكتروني والاسم الكامل:</strong> عبر تسجيل الدخول بحساب Google يُحفظ بريدك على خوادمنا للتعرف عليك وحماية حقوق ترخيصك. ويُستخدم الاسم واللقب لتأكيد من يدفع مقابل الترخيص ثم تُحذف دوريًا.</li>
+          <li><strong>معلومات الجهاز:</strong> يُستخدم التخزين المحلي (SharedPreferences/Database) لحفظ إعدادات التطبيق (حجم الخط، السمة، آخر موضع قراءة) على جهازك.</li>
+          <li><strong>الموقع (تقريبي):</strong> يُطلب (أثناء فتح التطبيق فقط) لحساب أوقات الصلاة بدقة لمنطقتك.</li>
+        </ul>
+
+        <h2>٣. استخدام البيانات ومعالجتها</h2>
+        <ul>
+          <li>تُستخدم عناوين البريد المجمعة للتحقق من الترخيص فقط.</li>
+          <li>لا تُشارك بياناتك مع أطراف ثالثة ولا تُستخدم للإعلانات.</li>
+          <li>التطبيق خالٍ تمامًا من الإعلانات ويجب استخدامه بترخيص.</li>
+          <li><strong>الموقع:</strong> تتم المعالجة على جهازك فقط وفي اللحظة أثناء حساب أوقات الصلاة. لا تتبع في الخلفية ولا حفظ على الخوادم ولا نقل لأطراف ثالثة. ويمكنك إلغاء الإذن من إعدادات الجهاز في أي وقت.</li>
+        </ul>
+
+        <h2>٤. خدمة المقدمة (Foreground Service)</h2>
+        <p>يستخدم التطبيق خدمة مقدمة من نوع <code>mediaPlayback</code> لتشغيل صوت القرآن، فيستمر الصوت عند إغلاق الشاشة ويمكن التحكم عبر لوحة الإشعارات. لذلك يلزم إذن الإشعارات.</p>
+
+        <h2>٥. أمان البيانات</h2>
+        <p>تُحفظ بيانات المستخدم مختومةً على خوادم آمنة (البنية التحتية لـ Google) لمنع الوصول غير المصرح به.</p>
+
+        <h2>٦. التواصل</h2>
+        <p>للاستفسار: <a href="mailto:gunerwithshop@gmail.com">gunerwithshop@gmail.com</a>. ابقَ مع القرآن.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="satir">
+      <a href="index.html">Hatim Meal</a>
+      <a href="mailto:gunerwithshop@gmail.com">gunerwithshop@gmail.com</a>
+    </div>
+    <div class="alt-bilgi">
+      <p class="ayet-vurgu" data-dil="tr">OKU YARADAN RABBİNİN ADIYLA / ALAK SURESİ - AYET: 1</p>
+      <p class="ayet-vurgu" data-dil="en" style="display:none">RECITE IN THE NAME OF YOUR LORD WHO CREATED / SURAH AL-ALAQ - VERSE 1</p>
+      <p class="ayet-vurgu" data-dil="ar" style="display:none">اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ / سورة العلق - الآية ١</p>
+      <div data-dil="tr">Geliştirici: Abdulkadir GÜNER · Türkiye</div>
+      <div data-dil="en" style="display:none">Developer: Abdulkadir GÜNER · Turkey</div>
+      <div data-dil="ar" style="display:none">المطوّر: عبد القادر غونر · تركيا</div>
+    </div>
+  </footer>
+
+  <script>
+    function dilSec(kod) {
+      document.documentElement.lang = kod;
+      document.documentElement.dir = kod === 'ar' ? 'rtl' : 'ltr';
+      document.querySelectorAll('section[id]').forEach(s => { s.style.display = (s.id === kod) ? '' : 'none'; });
+      document.querySelectorAll('[data-dil]').forEach(e => { e.style.display = (e.getAttribute('data-dil') === kod) ? '' : 'none'; });
+      document.querySelectorAll('.dil-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === kod));
+      try { localStorage.setItem('tanitim_dil', kod); } catch (e) {}
+      if (history.replaceState) history.replaceState(null, '', '#' + kod);
+    }
+
+    (function () {
+      const h = (location.hash || '').replace('#', '');
+      let kayitli = null;
+      try { kayitli = localStorage.getItem('tanitim_dil'); } catch (e) {}
+      const tarayici = (navigator.language || 'tr').slice(0, 2);
+      const aday = h || kayitli || tarayici;
+      dilSec(['tr', 'en', 'ar'].includes(aday) ? aday : 'tr');
+    })();
+  </script>
 </body>
 </html>
