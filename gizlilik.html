@@ -142,11 +142,13 @@
         <p>Uygulamamız, hesap yönetimi ve kötüye kullanımın önlenmesi amacıyla aşağıdaki verileri toplamaktadır:</p>
         <ul>
           <li><strong>E-posta Adresi (Google Giriş):</strong> Google Giriş (Google Sign-In) üzerinden uygulamayı kullanan kullanıcıları tanımak, gerektiğinde uyarı göndermek ve kötüye kullanım hâlinde erişimi kısıtlamak veya engellemek amacıyla e-posta adresiniz sunucularımıza kaydedilir.</li>
-          <li><strong>Cihaz Bilgileri:</strong> Uygulama içi ayarların (yazı boyutu, tema seçimi, okuma kaldığı yer) cihazınızda saklanması amacıyla yerel hafıza (SharedPreferences/Database) kullanılır.</li>
           <li><strong>Konum Verileri (Yaklaşık Konum):</strong> Namaz vakitlerini bulunduğunuz coğrafi bölgeye göre doğru bir şekilde hesaplayabilmek için cihazınızın konum verilerine (yalnızca uygulama açıkken) erişim talep edilir.</li>
         </ul>
 
-        <h2>3. Verilerin Kullanımı ve İşlenmesi</h2>
+        <h2>3. Cihazda Saklanan Yerel Veriler (Sunucuya Gönderilmez)</h2>
+        <p>Uygulama içi ayarlar ve tercihler (yazı boyutu, tema seçimi, okuma kaldığı yer) yalnızca cihazınızın yerel hafızasında (SharedPreferences/Database) saklanır. Bu bilgiler sunucularımıza gönderilmez, tarafımızca toplanmaz ve üçüncü taraflarla paylaşılmaz.</p>
+
+        <h2>4. Verilerin Kullanımı ve İşlenmesi</h2>
         <ul>
           <li>Toplanan e-posta adresleri yalnızca kullanıcı yönetimi, bilgilendirme/uyarı, ücretsiz erişim doğrulaması ve kötüye kullanımın önlenmesi amacıyla kullanılır.</li>
           <li>Verileriniz asla üçüncü taraflarla paylaşılmaz, satılmaz veya reklam amaçlı kullanılmaz.</li>
@@ -154,17 +156,17 @@
           <li><strong>Konum Verisi İşlenmesi:</strong> Konum verileriniz sadece cihazınızda anlık olarak <strong>(namaz vakitleri hesaplanırken)</strong> işlenir. Arka planda takip <strong>yapılmaz</strong>, sunucularımıza kaydedilmez ve üçüncü şahıslara aktarılmaz. Kullanıcı dilediği zaman cihaz ayarlarından konum iznini geri çekebilir.</li>
         </ul>
 
-        <h2>4. Foreground Service (Arka Plan Hizmeti)</h2>
+        <h2>5. Foreground Service (Arka Plan Hizmeti)</h2>
         <p>Uygulamamız, Kur'an-ı Kerim ses dosyalarını oynatmak için <code>mediaPlayback</code> türünde bir ön plan hizmeti kullanır. Bu hizmet, kullanıcı ekranı kapattığında sesin kesilmemesini sağlar ve kullanıcıya bildirim paneli üzerinden kontrol imkanı sunar. Uygulamamıza Bildirim izni vermeniz bu yüzden gereklidir.</p>
 
-        <h2>5. Veri Güvenliği</h2>
+        <h2>6. Veri Güvenliği</h2>
         <p>Kullanıcı verileri, yetkisiz erişimi engellemek amacıyla güvenli sunucularda (Google altyapısı) mühürlenmiş şekilde saklanmaktadır.</p>
 
-        <h2>6. Veri Saklama ve Silme Talebi</h2>
+        <h2>7. Veri Saklama ve Silme Talebi</h2>
         <p>Kullanıcı e-posta adresi ve hesap durumu bilgileri, hesabınız aktif olduğu sürece kullanıcı yönetimi ve güvenliğin sağlanması amacıyla saklanır.</p>
         <p>Kullanıcılar diledikleri zaman <a href="mailto:gunerwithshop@gmail.com">gunerwithshop@gmail.com</a> adresine <strong>"Veri/Hesap Silme Talebi"</strong> konulu bir e-posta göndererek hesaplarının ve sunucularımızda tutulan tüm verilerinin kalıcı olarak silinmesini talep edebilirler. Talepler en geç 7 iş günü içinde sonuçlandırılır.</p>
 
-        <h2>7. İletişim</h2>
+        <h2>8. İletişim</h2>
         <p>Gizlilik politikamız hakkında sorularınız için bizimle <a href="mailto:gunerwithshop@gmail.com">gunerwithshop@gmail.com</a> üzerinden iletişime geçebilirsiniz. Geri bildirimlerinizi bekleriz. Kuran ile kalın.</p>
       </section>
 
@@ -178,11 +180,13 @@
         <h2>2. Data Collected</h2>
         <ul>
           <li><strong>Email address (Google Sign-In):</strong> With Google Sign-In, your email address is stored on our servers solely to recognize users, issue warnings when necessary, and restrict or block access in cases of abuse.</li>
-          <li><strong>Device information:</strong> Local storage (SharedPreferences/Database) keeps your in-app settings (font size, theme, last reading position) on your device.</li>
           <li><strong>Location (approximate):</strong> Requested (only while the app is open) to calculate prayer times for your region accurately.</li>
         </ul>
 
-        <h2>3. Use and Processing of Data</h2>
+        <h2>3. Local Data Stored on Device (Not Sent to Servers)</h2>
+        <p>In-app settings and preferences (font size, theme selection, last reading position) are stored solely in your device's local storage (SharedPreferences/Database). This information is not sent to our servers, not collected by us, and not shared with third parties.</p>
+
+        <h2>4. Use and Processing of Data</h2>
         <ul>
           <li>Collected email addresses are used only for user management, notifications/warnings, free access verification, and preventing abuse.</li>
           <li>Your data is never shared with third parties, sold, or used for advertising.</li>
@@ -190,17 +194,17 @@
           <li><strong>Location:</strong> processed only on your device, momentarily, while prayer times are calculated. No background tracking, no server storage, no third-party transfer. You can revoke the permission anytime from device settings.</li>
         </ul>
 
-        <h2>4. Foreground Service</h2>
+        <h2>5. Foreground Service</h2>
         <p>The app uses a <code>mediaPlayback</code> foreground service to play Quran audio, so sound continues with the screen off and can be controlled from the notification panel. Notification permission is therefore required.</p>
 
-        <h2>5. Data Security</h2>
+        <h2>6. Data Security</h2>
         <p>User data is stored sealed on secure servers (Google infrastructure) to prevent unauthorized access.</p>
 
-        <h2>6. Data Retention and Deletion Request</h2>
+        <h2>7. Data Retention and Deletion Request</h2>
         <p>User email addresses and account status records are stored only while your account remains active, strictly for user management and security purposes.</p>
         <p>Users may request permanent deletion of their account and all data stored on our servers at any time by sending an email with the subject <strong>"Data/Account Deletion Request"</strong> to <a href="mailto:gunerwithshop@gmail.com">gunerwithshop@gmail.com</a>. Requests are processed within 7 business days.</p>
 
-        <h2>7. Contact</h2>
+        <h2>8. Contact</h2>
         <p>For questions about this policy, email <a href="mailto:gunerwithshop@gmail.com">gunerwithshop@gmail.com</a>. Stay with the Quran.</p>
       </section>
 
@@ -214,11 +218,13 @@
         <h2>٢. البيانات التي نجمعها</h2>
         <ul>
           <li><strong>البريد الإلكتروني (تسجيل الدخول بحساب Google):</strong> عبر تسجيل الدخول بحساب Google يُحفظ بريدك الإلكتروني على خوادمنا للتعرف على المستخدمين، وتوجيه التنبيهات عند الحاجة، وتقييد الوصول أو حظره في حالات إساءة الاستخدام.</li>
-          <li><strong>معلومات الجهاز:</strong> يُستخدم التخزين المحلي (SharedPreferences/Database) لحفظ إعدادات التطبيق (حجم الخط، السمة، آخر موضع قراءة) على جهازك.</li>
           <li><strong>الموقع (تقريبي):</strong> يُطلب (أثناء فتح التطبيق فقط) لحساب أوقات الصلاة بدقة لمنطقتك.</li>
         </ul>
 
-        <h2>٣. استخدام البيانات ومعالجتها</h2>
+        <h2>٣. البيانات المحلية المحفوظة على الجهاز (لا تُرسل إلى الخوادم)</h2>
+        <p>تُحفظ الإعدادات والتفضيلات داخل التطبيق (حجم الخط، السمة، آخر موضع قراءة) في التخزين المحلي على جهازك فقط (SharedPreferences/Database). لا تُرسل هذه البيانات إلى خوادمنا ولا نقوم بجمعها ولا مشاركتها مع أطراف ثالثة.</p>
+
+        <h2>٤. استخدام البيانات ومعالجتها</h2>
         <ul>
           <li>تُستخدم عناوين البريد الإلكتروني المجمعة فقط لإدارة المستخدمين، والتنبيهات، والتحقق من الوصول المجاني، ومنع إساءة الاستخدام.</li>
           <li>لا تُشارك بياناتك مع أطراف ثالثة ولا تُباع ولا تُستخدم للإعلانات.</li>
@@ -226,17 +232,17 @@
           <li><strong>الموقع:</strong> تتم المعالجة على جهازك فقط وفي اللحظة أثناء حساب أوقات الصلاة. لا تتبع في الخلفية ولا حفظ على الخوادم ولا نقل لأطراف ثالثة. ويمكنك إلغاء الإذن من إعدادات الجهاز في أي وقت.</li>
         </ul>
 
-        <h2>٤. خدمة المقدمة (Foreground Service)</h2>
+        <h2>٥. خدمة المقدمة (Foreground Service)</h2>
         <p>يستخدم التطبيق خدمة مقدمة من نوع <code>mediaPlayback</code> لتشغيل صوت القرآن، فيستمر الصوت عند إغلاق الشاشة ويمكن التحكم عبر لوحة الإشعارات. لذلك يلزم إذن الإشعارات.</p>
 
-        <h2>٥. أمان البيانات</h2>
+        <h2>٦. أمان البيانات</h2>
         <p>تُحفظ بيانات المستخدم مختومةً على خوادم آمنة (البنية التحتية لـ Google) لمنع الوصول غير المصرح به.</p>
 
-        <h2>٦. الاحتفاظ بالبيانات وطلب الحذف</h2>
+        <h2>٧. الاحتفاظ بالبيانات وطلب الحذف</h2>
         <p>يتم الاحتفاظ بعنوان البريد الإلكتروني وحالة الحساب طالما أن حسابك نشط، وذلك لأغراض إدارة المستخدمين وضمان الأمان فقط.</p>
         <p>يمكن للمستخدمين في أي وقت طلب الحذف الدائم لحساباتهم وجميع بياناتهم المحفوظة على خوادمنا عن طريق إرسال بريد إلكتروني بعنوان <strong>"طلب حذف البيانات/الحساب"</strong> إلى <a href="mailto:gunerwithshop@gmail.com">gunerwithshop@gmail.com</a>. تتم معالجة الطلبات خلال ٧ أيام عمل كحد أقصى.</p>
 
-        <h2>٧. التواصل</h2>
+        <h2>٨. التواصل</h2>
         <p>للاستفسار: <a href="mailto:gunerwithshop@gmail.com">gunerwithshop@gmail.com</a>. ابقَ مع القرآن.</p>
       </section>
     </div>
