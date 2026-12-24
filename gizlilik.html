@@ -133,7 +133,7 @@
     <div class="icerik">
       <section id="tr" lang="tr">
         <h1>Hatim Meal - Gizlilik Politikası</h1>
-        <p class="guncelleme"><strong>Son Güncelleme:</strong> 21 Aralık 2026</p>
+        <p class="guncelleme"><strong>Son Güncelleme:</strong> 24 Aralık 2026</p>
 
         <h2>1. Giriş</h2>
         <p>Hatim Meal ekibi olarak kullanıcılarımızın gizliliğine ve verilerinin güvenliğine büyük önem veriyoruz. Uygulamamız şu anda test aşamasında olup ticari kaygılardan arındırılmıştır; <strong>ücretsiz</strong> ve <strong>reklamsızdır</strong>. Bu gizlilik politikası, uygulamamızın hangi verileri topladığını ve nasıl kullanıldığını açıklar.</p>
@@ -141,16 +141,19 @@
         <h2>2. Toplanan Veriler</h2>
         <p>Uygulamamız, hesap yönetimi ve kötüye kullanımın önlenmesi amacıyla aşağıdaki verileri toplamaktadır:</p>
         <ul>
-          <li><strong>E-posta Adresi (Google Giriş):</strong> Google Giriş (Google Sign-In) üzerinden uygulamayı kullanan kullanıcıları tanımak, gerektiğinde uyarı göndermek ve kötüye kullanım hâlinde erişimi kısıtlamak veya engellemek amacıyla e-posta adresiniz sunucularımıza kaydedilir.</li>
-          <li><strong>Konum Verileri (Yaklaşık Konum):</strong> Namaz vakitlerini bulunduğunuz coğrafi bölgeye göre doğru bir şekilde hesaplayabilmek için cihazınızın konum verilerine (yalnızca uygulama açıkken) erişim talep edilir.</li>
+          <li><strong>Ad Soyad ve E-posta Adresi (Google Giriş):</strong> Google Giriş (Google Sign-In) üzerinden uygulamayı kullanan kullanıcıları tanımak, gerektiğinde uyarı göndermek ve kötüye kullanım hâlinde erişimi kısıtlamak veya engellemek amacıyla ad soyad ve e-posta adresiniz sunucularımıza kaydedilir.</li>
+        </ul>
+        <ul>
+          <li><strong>Konum Verileri (Toplanmaz):</strong> Namaz vakitlerini bulunduğunuz coğrafi bölgeye göre doğru bir şekilde hesaplayabilmek için cihazınızın yaklaşık konum verilerine (yalnızca uygulama açıkken) erişim talep edilir. Bu veriler sunucularımıza gönderilmez ve tarafımızca toplanmaz.</li>
         </ul>
 
-        <h2>3. Cihazda Saklanan Yerel Veriler (Sunucuya Gönderilmez)</h2>
+        <h2>3. Cihazda Saklanan Yerel Veriler ve Google Drive Yedeklemesi</h2>
         <p>Uygulama içi ayarlar ve tercihler (yazı boyutu, tema seçimi, okuma kaldığı yer) yalnızca cihazınızın yerel hafızasında (SharedPreferences/Database) saklanır. Bu bilgiler sunucularımıza gönderilmez, tarafımızca toplanmaz ve üçüncü taraflarla paylaşılmaz.</p>
+        <p>Kullanıcı isteğe bağlı olarak ilerleme verilerini kendi Google Drive uygulama alanına (<code>appDataFolder</code>) yedekleyebilir; bu veriler geliştirici sunucularında saklanmaz.</p>
 
         <h2>4. Verilerin Kullanımı ve İşlenmesi</h2>
         <ul>
-          <li>Toplanan e-posta adresleri yalnızca kullanıcı yönetimi, bilgilendirme/uyarı, ücretsiz erişim doğrulaması ve kötüye kullanımın önlenmesi amacıyla kullanılır.</li>
+          <li>Toplanan ad soyad ve e-posta adresleri yalnızca kullanıcı yönetimi, bilgilendirme/uyarı, ücretsiz erişim doğrulaması ve kötüye kullanımın önlenmesi amacıyla kullanılır.</li>
           <li>Verileriniz asla üçüncü taraflarla paylaşılmaz, satılmaz veya reklam amaçlı kullanılmaz.</li>
           <li>Uygulamamız tamamen <strong>reklamsızdır</strong> ve mevcut sürümde herhangi bir ücretli lisans satın alma zorunluluğu yoktur. İleride üretim sürümünde yalnızca isteğe bağlı bir bağış sistemi eklenebilir.</li>
           <li><strong>Konum Verisi İşlenmesi:</strong> Konum verileriniz sadece cihazınızda anlık olarak <strong>(namaz vakitleri hesaplanırken)</strong> işlenir. Arka planda takip <strong>yapılmaz</strong>, sunucularımıza kaydedilmez ve üçüncü şahıslara aktarılmaz. Kullanıcı dilediği zaman cihaz ayarlarından konum iznini geri çekebilir.</li>
@@ -160,10 +163,10 @@
         <p>Uygulamamız, Kur'an-ı Kerim ses dosyalarını oynatmak için <code>mediaPlayback</code> türünde bir ön plan hizmeti kullanır. Bu hizmet, kullanıcı ekranı kapattığında sesin kesilmemesini sağlar ve kullanıcıya bildirim paneli üzerinden kontrol imkanı sunar. Uygulamamıza Bildirim izni vermeniz bu yüzden gereklidir.</p>
 
         <h2>6. Veri Güvenliği</h2>
-        <p>Kullanıcı verileri, yetkisiz erişimi engellemek amacıyla güvenli sunucularda (Google altyapısı) mühürlenmiş şekilde saklanmaktadır.</p>
+        <p>Kullanıcı verileri, yetkisiz erişimi engellemek amacıyla güvenli sunucularda (Google altyapısı) mühürlenmiş şekilde saklanmaktadır. Google Drive yedekleme özelliği ise doğrudan kullanıcının kendi Google hesabındaki gizli uygulama alanı (<code>appDataFolder</code>) üzerinden çalışır.</p>
 
         <h2>7. Veri Saklama ve Silme Talebi</h2>
-        <p>Kullanıcı e-posta adresi ve hesap durumu bilgileri, hesabınız aktif olduğu sürece kullanıcı yönetimi ve güvenliğin sağlanması amacıyla saklanır.</p>
+        <p>Kullanıcı ad soyad, e-posta adresi ve hesap durumu bilgileri, hesabınız aktif olduğu sürece kullanıcı yönetimi ve güvenliğin sağlanması amacıyla saklanır.</p>
         <p>Kullanıcılar diledikleri zaman <a href="mailto:gunerwithshop@gmail.com">gunerwithshop@gmail.com</a> adresine <strong>"Veri/Hesap Silme Talebi"</strong> konulu bir e-posta göndererek hesaplarının ve sunucularımızda tutulan tüm verilerinin kalıcı olarak silinmesini talep edebilirler. Talepler en geç 7 iş günü içinde sonuçlandırılır.</p>
 
         <h2>8. İletişim</h2>
@@ -172,23 +175,26 @@
 
       <section id="en" lang="en" dir="ltr" style="display:none">
         <h1>Quran Khatm &amp; Translation - Privacy Policy</h1>
-        <p class="guncelleme"><strong>Last updated:</strong> December 21, 2026</p>
+        <p class="guncelleme"><strong>Last updated:</strong> December 24, 2026</p>
 
         <h2>1. Introduction</h2>
         <p>At Quran Khatm &amp; Translation we care about our users' privacy and data security. Our app is currently in testing, free from commercial intent; it is <strong>free</strong> and <strong>ad-free</strong>. This policy explains what data our app collects and how it is used.</p>
 
         <h2>2. Data Collected</h2>
         <ul>
-          <li><strong>Email address (Google Sign-In):</strong> With Google Sign-In, your email address is stored on our servers solely to recognize users, issue warnings when necessary, and restrict or block access in cases of abuse.</li>
-          <li><strong>Location (approximate):</strong> Requested (only while the app is open) to calculate prayer times for your region accurately.</li>
+          <li><strong>Full Name and Email Address (Google Sign-In):</strong> With Google Sign-In, your full name and email address are stored on our servers solely to recognize users, issue warnings when necessary, and restrict or block access in cases of abuse.</li>
+        </ul>
+        <ul>
+          <li><strong>Location Data (Not Collected):</strong> Approximate location access is requested (only while the app is open) to accurately calculate prayer times for your region. This data is not sent to our servers and is not collected by us.</li>
         </ul>
 
-        <h2>3. Local Data Stored on Device (Not Sent to Servers)</h2>
+        <h2>3. Local Data Stored on Device and Google Drive Backup</h2>
         <p>In-app settings and preferences (font size, theme selection, last reading position) are stored solely in your device's local storage (SharedPreferences/Database). This information is not sent to our servers, not collected by us, and not shared with third parties.</p>
+        <p>Users may optionally back up their reading progress to their own Google Drive app folder (<code>appDataFolder</code>); this data is not stored on developer servers.</p>
 
         <h2>4. Use and Processing of Data</h2>
         <ul>
-          <li>Collected email addresses are used only for user management, notifications/warnings, free access verification, and preventing abuse.</li>
+          <li>Collected full names and email addresses are used only for user management, notifications/warnings, free access verification, and preventing abuse.</li>
           <li>Your data is never shared with third parties, sold, or used for advertising.</li>
           <li>The app is completely <strong>ad-free</strong> and does not require purchasing a paid license in the current version. An optional donation system may be introduced in the future when the app moves to production.</li>
           <li><strong>Location:</strong> processed only on your device, momentarily, while prayer times are calculated. No background tracking, no server storage, no third-party transfer. You can revoke the permission anytime from device settings.</li>
@@ -198,10 +204,10 @@
         <p>The app uses a <code>mediaPlayback</code> foreground service to play Quran audio, so sound continues with the screen off and can be controlled from the notification panel. Notification permission is therefore required.</p>
 
         <h2>6. Data Security</h2>
-        <p>User data is stored sealed on secure servers (Google infrastructure) to prevent unauthorized access.</p>
+        <p>User data is stored sealed on secure servers (Google infrastructure) to prevent unauthorized access. The Google Drive backup feature operates directly through the hidden app folder (<code>appDataFolder</code>) in the user's own Google account.</p>
 
         <h2>7. Data Retention and Deletion Request</h2>
-        <p>User email addresses and account status records are stored only while your account remains active, strictly for user management and security purposes.</p>
+        <p>User full names, email addresses, and account status records are stored only while your account remains active, strictly for user management and security purposes.</p>
         <p>Users may request permanent deletion of their account and all data stored on our servers at any time by sending an email with the subject <strong>"Data/Account Deletion Request"</strong> to <a href="mailto:gunerwithshop@gmail.com">gunerwithshop@gmail.com</a>. Requests are processed within 7 business days.</p>
 
         <h2>8. Contact</h2>
@@ -210,23 +216,26 @@
 
       <section id="ar" lang="ar" dir="rtl" style="display:none">
         <h1>ختم القرآن والترجمة - سياسة الخصوصية</h1>
-        <p class="guncelleme"><strong>آخر تحديث:</strong> ٢١ ديسمبر ٢٠٢٦</p>
+        <p class="guncelleme"><strong>آخر تحديث:</strong> ٢٤ ديسمبر ٢٠٢٦</p>
 
         <h2>١. مقدمة</h2>
         <p>في ختم القرآن والترجمة نهتم بخصوصية مستخدمينا وأمان بياناتهم. التطبيق حاليًا في مرحلة الاختبار وبعيد عن الأغراض التجارية، وهو <strong>مجاني</strong> و<strong>خالٍ من الإعلانات</strong>. توضح هذه السياسة البيانات التي يجمعها تطبيقنا وكيفية استخدامها.</p>
 
         <h2>٢. البيانات التي نجمعها</h2>
         <ul>
-          <li><strong>البريد الإلكتروني (تسجيل الدخول بحساب Google):</strong> عبر تسجيل الدخول بحساب Google يُحفظ بريدك الإلكتروني على خوادمنا للتعرف على المستخدمين، وتوجيه التنبيهات عند الحاجة، وتقييد الوصول أو حظره في حالات إساءة الاستخدام.</li>
-          <li><strong>الموقع (تقريبي):</strong> يُطلب (أثناء فتح التطبيق فقط) لحساب أوقات الصلاة بدقة لمنطقتك.</li>
+          <li><strong>الاسم الكامل والبريد الإلكتروني (تسجيل الدخول بحساب Google):</strong> عبر تسجيل الدخول بحساب Google يُحفظ اسمك الكامل وبريدك الإلكتروني على خوادمنا للتعرف على المستخدمين، وتوجيه التنبيهات عند الحاجة، وتقييد الوصول أو حظره في حالات إساءة الاستخدام.</li>
+        </ul>
+        <ul>
+          <li><strong>بيانات الموقع (لا يتم جمعها):</strong> يُطلب إذن الموقع التقريبي (أثناء فتح التطبيق فقط) لحساب أوقات الصلاة بدقة لمنطقتك. لا تُرسل هذه البيانات إلى خوادمنا ولا نقوم بجمعها.</li>
         </ul>
 
-        <h2>٣. البيانات المحلية المحفوظة على الجهاز (لا تُرسل إلى الخوادم)</h2>
+        <h2>٣. البيانات المحلية المحفوظة على الجهاز والنسخ الاحتياطي عبر Google Drive</h2>
         <p>تُحفظ الإعدادات والتفضيلات داخل التطبيق (حجم الخط، السمة، آخر موضع قراءة) في التخزين المحلي على جهازك فقط (SharedPreferences/Database). لا تُرسل هذه البيانات إلى خوادمنا ولا نقوم بجمعها ولا مشاركتها مع أطراف ثالثة.</p>
+        <p>يمكن للمستخدم اختياريًا عمل نسخة احتياطية لبيانات التقدم في مساحة التطبيق الخاصة به على Google Drive (<code>appDataFolder</code>)؛ ولا تُحفظ هذه البيانات على خوادم المطوّر.</p>
 
         <h2>٤. استخدام البيانات ومعالجتها</h2>
         <ul>
-          <li>تُستخدم عناوين البريد الإلكتروني المجمعة فقط لإدارة المستخدمين، والتنبيهات، والتحقق من الوصول المجاني، ومنع إساءة الاستخدام.</li>
+          <li>تُستخدم الأسماء الكاملة وعناوين البريد الإلكتروني المجمعة فقط لإدارة المستخدمين، والتنبيهات، والتحقق من الوصول المجاني، ومنع إساءة الاستخدام.</li>
           <li>لا تُشارك بياناتك مع أطراف ثالثة ولا تُباع ولا تُستخدم للإعلانات.</li>
           <li>التطبيق خالٍ تمامًا من الإعلانات ولا يتطلب شراء ترخيص مدفوع في الإصدار الحالي. وقد يُضاف نظام تبرع اختياري مستقبلًا عند إطلاق النسخة الرسمية.</li>
           <li><strong>الموقع:</strong> تتم المعالجة على جهازك فقط وفي اللحظة أثناء حساب أوقات الصلاة. لا تتبع في الخلفية ولا حفظ على الخوادم ولا نقل لأطراف ثالثة. ويمكنك إلغاء الإذن من إعدادات الجهاز في أي وقت.</li>
@@ -236,10 +245,10 @@
         <p>يستخدم التطبيق خدمة مقدمة من نوع <code>mediaPlayback</code> لتشغيل صوت القرآن، فيستمر الصوت عند إغلاق الشاشة ويمكن التحكم عبر لوحة الإشعارات. لذلك يلزم إذن الإشعارات.</p>
 
         <h2>٦. أمان البيانات</h2>
-        <p>تُحفظ بيانات المستخدم مختومةً على خوادم آمنة (البنية التحتية لـ Google) لمنع الوصول غير المصرح به.</p>
+        <p>تُحفظ بيانات المستخدم مختومةً على خوادم آمنة (البنية التحتية لـ Google) لمنع الوصول غير المصرح به. وتعمل ميزة النسخ الاحتياطي عبر Google Drive مباشرةً من خلال مجلد التطبيق المخفي (<code>appDataFolder</code>) في حساب Google الخاص بالمستخدم.</p>
 
         <h2>٧. الاحتفاظ بالبيانات وطلب الحذف</h2>
-        <p>يتم الاحتفاظ بعنوان البريد الإلكتروني وحالة الحساب طالما أن حسابك نشط، وذلك لأغراض إدارة المستخدمين وضمان الأمان فقط.</p>
+        <p>يتم الاحتفاظ بالاسم الكامل وعنوان البريد الإلكتروني وحالة الحساب طالما أن حسابك نشط، وذلك لأغراض إدارة المستخدمين وضمان الأمان فقط.</p>
         <p>يمكن للمستخدمين في أي وقت طلب الحذف الدائم لحساباتهم وجميع بياناتهم المحفوظة على خوادمنا عن طريق إرسال بريد إلكتروني بعنوان <strong>"طلب حذف البيانات/الحساب"</strong> إلى <a href="mailto:gunerwithshop@gmail.com">gunerwithshop@gmail.com</a>. تتم معالجة الطلبات خلال ٧ أيام عمل كحد أقصى.</p>
 
         <h2>٨. التواصل</h2>
@@ -264,7 +273,6 @@
   </footer>
 
   <script>
-    // Uygulama adı ve sayfa başlığı dile göre gösterilir.
     const MARKA = { tr: "Hatim Meal", en: "Quran Khatm & Translation", ar: "ختم القرآن والترجمة" };
     const HERO = { tr: "Gizlilik Politikası", en: "Privacy Policy", ar: "سياسة الخصوصية" };
     const NAV = { tr: "Ana Sayfa", en: "Home", ar: "الرئيسية" };
