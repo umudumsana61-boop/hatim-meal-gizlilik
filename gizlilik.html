@@ -21,6 +21,8 @@
       --golge: 0 10px 30px rgba(15, 61, 46, .10);
     }
     * { box-sizing: border-box; }
+    /* Her iki sayfa da %30 uzaklaştırılmış (zoom-out) görünümde. */
+    body { zoom: 0.70; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, sans-serif;
@@ -111,7 +113,7 @@
 <body>
   <header class="ust">
     <div class="ust-ic">
-      <a class="marka" href="index.html"><span class="nokta"></span><span id="marka">Hatim Meal</span></a>
+      <a class="marka" href="index.html"><span class="nokta"></span><span id="marka">Kuran Hatim Meal</span></a>
       <div class="dil-bar">
         <button class="dil-btn active" data-lang="tr" onclick="dilSec('tr')">Türkçe</button>
         <button class="dil-btn" data-lang="en" onclick="dilSec('en')">English</button>
@@ -126,133 +128,174 @@
   <div class="hero">
     <div class="susleme">۩</div>
     <h1 id="heroBaslik">Gizlilik Politikası</h1>
-    <p id="heroAlt">Hesap, güvenlik ve okuma verileriniz hakkında</p>
+    <p id="heroAlt">Hesap, lisans ve okuma verileriniz hakkında</p>
   </div>
 
   <main>
     <div class="icerik">
       <section id="tr" lang="tr">
         <h1>Hatim Meal - Gizlilik Politikası</h1>
-        <p class="guncelleme"><strong>Son Güncelleme:</strong> 24 Aralık 2026</p>
+        <p class="guncelleme"><strong>Son Güncelleme:</strong> 25 Aralık 2026</p>
 
-        <h2>1. Giriş</h2>
-        <p>Hatim Meal ekibi olarak kullanıcılarımızın gizliliğine ve verilerinin güvenliğine büyük önem veriyoruz. Uygulamamız şu anda test aşamasında olup ticari kaygılardan arındırılmıştır; <strong>ücretsiz</strong> ve <strong>reklamsızdır</strong>. Bu gizlilik politikası, uygulamamızın hangi verileri topladığını ve nasıl kullanıldığını açıklar.</p>
+        <h2>1. Giriş ve Veri Sorumlusu</h2>
+        <p>Bu Gizlilik Politikası, Hatim Meal uygulamasında (Android) hangi verilerin işlendiğini, neden işlendiğini, kimlerle paylaşıldığını ve haklarınızı açıklar. Veri sorumlusu geliştirici Abdulkadir Güner'dir (Türkiye). Uygulama reklamsızdır; verileriniz reklam amacıyla kullanılmaz veya satılmaz. Sorularınız için <a href="mailto:umudumsana61@gmail.com">umudumsana61@gmail.com</a> adresinden iletişime geçebilirsiniz.</p>
 
-        <h2>2. Toplanan Veriler</h2>
-        <p>Uygulamamız, hesap yönetimi ve kötüye kullanımın önlenmesi amacıyla aşağıdaki verileri toplamaktadır:</p>
+        <h2>2. Hesap, Lisans ve Destek Verileri</h2>
         <ul>
-          <li><strong>Ad Soyad ve E-posta Adresi (Google Giriş):</strong> Google Giriş (Google Sign-In) üzerinden uygulamayı kullanan kullanıcıları tanımak, gerektiğinde uyarı göndermek ve kötüye kullanım hâlinde erişimi kısıtlamak veya engellemek amacıyla ad soyad ve e-posta adresiniz sunucularımıza kaydedilir.</li>
-        </ul>
-        <ul>
-          <li><strong>Konum Verileri (Toplanmaz):</strong> Namaz vakitlerini bulunduğunuz coğrafi bölgeye göre doğru bir şekilde hesaplayabilmek için cihazınızın yaklaşık konum verilerine (yalnızca uygulama açıkken) erişim talep edilir. Bu veriler sunucularımıza gönderilmez ve tarafımızca toplanmaz.</li>
+          <li><strong>Google hesabı ve Firebase Authentication:</strong> Google ile giriş yaptığınızda e-posta adresiniz ve Firebase kullanıcı kimliğiniz (UID) alınır; Google SDK oturum sırasında temel hesap/profil bilgilerini işleyebilir. E-posta adresi, oturum ve lisans özelliklerini çalıştırmak için cihazınızda yerel olarak saklanır; Google ve Firebase kimlik doğrulama ile oturum yönetimi için verileri kendi altyapılarında işler.</li>
+          <li><strong>Lisans doğrulama ve destek:</strong> Lisans ekranında girdiğiniz e-posta, ad, soyad ve lisans kodu; lisans doğrulama, cihaz değişimi/aktarım talebi, ödeme bildirimi ve yasak durumu sorgulaması için Google Apps Script üzerinde çalışan geliştirici uç noktasına iletilir. Lisans kodu cihazda EncryptedSharedPreferences ile şifrelenmiş olarak tutulur; lisans durumu Firebase Realtime Database üzerinden okunur. Lisans/ödeme kayıtlarındaki ad-soyad ve e-posta bilgileri amacı için gerekli olduğu sürece saklanır ve periyodik olarak silinir; silme talebiniz için bizimle iletişime geçebilirsiniz.</li>
+          <li><strong>Yerel cihaz verileri:</strong> Uygulama ayarları, yazı boyutu/tema/dil tercihleri, okuma ilerlemesi, favoriler, ezber ve namaz işaretleri, puan/analiz sayaçları, indirilen ses dosyaları ve önbellekler cihazda SharedPreferences, dosya ve yerel depolama alanlarında tutulur. Kullanıcı adınız (yorum takma adı) da cihazda yerel olarak saklanır ve Google oturumundan çıkışta silinir. Android otomatik yedekleme açıksa, şifreli lisans deposu ve anahtarı hariç bazı yerel veriler Google/Android cihaz yedeğine dahil olabilir; bu yedekleme cihaz ayarlarınızdan yönetilir.</li>
         </ul>
 
-        <h2>3. Cihazda Saklanan Yerel Veriler ve Google Drive Yedeklemesi</h2>
-        <p>Uygulama içi ayarlar ve tercihler (yazı boyutu, tema seçimi, okuma kaldığı yer) yalnızca cihazınızın yerel hafızasında (SharedPreferences/Database) saklanır. Bu bilgiler sunucularımıza gönderilmez, tarafımızca toplanmaz ve üçüncü taraflarla paylaşılmaz.</p>
-        <p>Kullanıcı isteğe bağlı olarak ilerleme verilerini kendi Google Drive uygulama alanına (<code>appDataFolder</code>) yedekleyebilir; bu veriler geliştirici sunucularında saklanmaz.</p>
-
-        <h2>4. Verilerin Kullanımı ve İşlenmesi</h2>
+        <h2>3. Namaz Vakitleri ve Konum</h2>
         <ul>
-          <li>Toplanan ad soyad ve e-posta adresleri yalnızca kullanıcı yönetimi, bilgilendirme/uyarı, ücretsiz erişim doğrulaması ve kötüye kullanımın önlenmesi amacıyla kullanılır.</li>
-          <li>Verileriniz asla üçüncü taraflarla paylaşılmaz, satılmaz veya reklam amaçlı kullanılmaz.</li>
-          <li>Uygulamamız tamamen <strong>reklamsızdır</strong> ve mevcut sürümde herhangi bir ücretli lisans satın alma zorunluluğu yoktur. İleride üretim sürümünde yalnızca isteğe bağlı bir bağış sistemi eklenebilir.</li>
-          <li><strong>Konum Verisi İşlenmesi:</strong> Konum verileriniz sadece cihazınızda anlık olarak <strong>(namaz vakitleri hesaplanırken)</strong> işlenir. Arka planda takip <strong>yapılmaz</strong>, sunucularımıza kaydedilmez ve üçüncü şahıslara aktarılmaz. Kullanıcı dilediği zaman cihaz ayarlarından konum iznini geri çekebilir.</li>
+          <li>Namaz vakitlerini hesaplamak için şehir seçtiğinizde şehir adı; cihaz konumu seçtiğinizde yaklaşık konum koordinatları (en fazla 6 ondalık basamak) <code>api.aladhan.com</code> adresine HTTPS isteğiyle gönderilir. AlAdhan üçüncü taraf bir hizmettir ve bu istekleri kendi gizlilik politikası kapsamında işleyebilir.</li>
+          <li>Konum izni yalnızca yaklaşık konum (<code>ACCESS_COARSE_LOCATION</code>) içindir ve yalnızca uygulama açıkken kullanılır; arka planda konum takibi yapılmaz. Konumdan şehir/ilçe adı üretmek için cihaz üzerindeki Android Geocoder (Google Play hizmetleri) kullanılabilir. Konum verileri geliştirici sunucularında saklanmaz. İzni cihaz ayarlarından her zaman kaldırabilirsiniz; bu durumda şehir seçerek namaz vakitlerini kullanmaya devam edebilirsiniz.</li>
         </ul>
 
-        <h2>5. Foreground Service (Arka Plan Hizmeti)</h2>
-        <p>Uygulamamız, Kur'an-ı Kerim ses dosyalarını oynatmak için <code>mediaPlayback</code> türünde bir ön plan hizmeti kullanır. Bu hizmet, kullanıcı ekranı kapattığında sesin kesilmemesini sağlar ve kullanıcıya bildirim paneli üzerinden kontrol imkanı sunar. Uygulamamıza Bildirim izni vermeniz bu yüzden gereklidir.</p>
+        <h2>4. Yorumlar, Beğeniler ve Şikâyetler</h2>
+        <ul>
+          <li>Google hesabıyla giriş yapan kullanıcılar Firebase Realtime Database üzerinden yorum yapabilir, beğeni bırakabilir ve yorum şikâyet edebilir. Yorumunuz; yorum metni, kullanıcı kontrol panelinde belirlediğiniz kullanıcı adı (takma ad), Firebase UID ve zaman damgasıyla <code>MesajYorumlari</code> altında saklanır ve uygulamayı kullanan diğer kişilerce görülebilir. Yeni yorumlarda e-posta adresiniz yazar adı olarak kullanılmaz. Eski sürümlerde yazılmış yorumlarda e-posta adresi bulunabilir; bu içeriklerin kaldırılmasını talep edebilirsiniz.</li>
+          <li>Beğeniler Firebase UID'nizle <code>MesajBegenileri</code> altında; şikâyetler ise bildiren kullanıcının UID'si ve zaman damgasıyla <code>MesajSikayetleri</code> altında saklanır. Bu kayıtlar özelliğin çalışması, moderasyon ve kötüye kullanımın önlenmesi amacıyla kullanılır; yorumlar yönetici tarafından kaldırılabilir. Yorum yazmak için geçerli bir kullanıcı adı belirlemeniz gerekir.</li>
+        </ul>
 
-        <h2>6. Veri Güvenliği</h2>
-        <p>Kullanıcı verileri, yetkisiz erişimi engellemek amacıyla güvenli sunucularda (Google altyapısı) mühürlenmiş şekilde saklanmaktadır. Google Drive yedekleme özelliği ise doğrudan kullanıcının kendi Google hesabındaki gizli uygulama alanı (<code>appDataFolder</code>) üzerinden çalışır.</p>
+        <h2>5. Google Drive Yedekleme (İsteğe Bağlı)</h2>
+        <p>Yalnızca siz başlattığınızda uygulama, <code>drive.appdata</code> izniyle kendi Google hesabınızdaki Google Drive <code>appDataFolder</code> alanına <code>hatim_meal_yedek.json</code> adlı yedeği yazar veya oradan geri yükler. Bu yedekte okuma işaretleri, ezber/namaz ilerlemesi, favoriler, analiz/puan/sayaçlar ve son okuma konumu gibi içerikler bulunur; e-posta adresi, kullanıcı adı, lisans anahtarı ve şifreli lisans verileri yedeğe dahil edilmez. Dosya Google Drive altyapısında Google tarafından saklanır ve geliştirici tarafından erişilemez. Google hesabınızın izinlerinden erişimi kaldırabilir veya uygulama verilerini silebilirsiniz.</p>
 
-        <h2>7. Veri Saklama ve Silme Talebi</h2>
-        <p>Kullanıcı ad soyad, e-posta adresi ve hesap durumu bilgileri, hesabınız aktif olduğu sürece kullanıcı yönetimi ve güvenliğin sağlanması amacıyla saklanır.</p>
-        <p>Kullanıcılar diledikleri zaman <a href="mailto:gunerwithshop@gmail.com">gunerwithshop@gmail.com</a> adresine <strong>"Veri/Hesap Silme Talebi"</strong> konulu bir e-posta göndererek hesaplarının ve sunucularımızda tutulan tüm verilerinin kalıcı olarak silinmesini talep edebilirler. Talepler en geç 7 iş günü içinde sonuçlandırılır.</p>
+        <h2>6. Hata ve Performans Tanılama (Sentry)</h2>
+        <p>Çökmeleri ve hataları tespit etmek için Sentry SDK kullanılır. Sentry'ye hata mesajı, yığın izi, cihaz/uygulama bilgileri (cihaz modeli, işletim sistemi sürümü, uygulama sürümü), dil, hatim modu, seçili hafız gibi tanılama etiketleri, son kullanıcı etkileşimleri/performans izleri ve teknik günlük kayıtları gönderilebilir. Ekran görüntüsü ve görünüm hiyerarşisi yakalama bu sürümde devre dışıdır. Sentry, verileri kendi gizlilik politikası kapsamında işler; bu veriler reklam amacıyla kullanılmaz.</p>
 
-        <h2>8. İletişim</h2>
-        <p>Gizlilik politikamız hakkında sorularınız için bizimle <a href="mailto:gunerwithshop@gmail.com">gunerwithshop@gmail.com</a> üzerinden iletişime geçebilirsiniz. Geri bildirimlerinizi bekleriz. Kuran ile kalın.</p>
+        <h2>7. Ön Plan Hizmeti (Ses Oynatma)</h2>
+        <p>Uygulama, Kur'an sesini ekran kapalıyken de oynatmaya devam etmek ve bildirim panelinden kontrol sağlamak için <code>mediaPlayback</code> türünde bir ön plan hizmeti kullanır. Bu hizmet için bildirim izni gerekir; hizmet ses oynatma amacıyla çalışır ve konum takibi yapmaz.</p>
+
+        <h2>8. Hizmet Sağlayıcılar, Hukuki Dayanak ve Paylaşım</h2>
+        <ul>
+          <li>Veriler; Google (Firebase Authentication, Firebase Realtime Database, Google ile Giriş, Google Play Hizmetleri, Google Apps Script ve Google Drive), Sentry (hata tanılama) ve AlAdhan (namaz vakitleri) hizmet sağlayıcıları aracılığıyla işlenir. Bu sağlayıcılar verileri kendi altyapıları ve gizlilik politikaları kapsamında işleyebilir.</li>
+          <li>Uygulama reklam içermez; Firebase Analytics kullanılmaz ve verileriniz reklam amacıyla işlenmez veya satılmaz. Veriler yalnızca yasal yükümlülüklerin yerine getirilmesi veya yetkili makamların hukuka uygun talepleri halinde ilgili mercilerle paylaşılabilir.</li>
+          <li>İşleme; sözleşmenin ifası (hesap, lisans, yorum/beğeni ve namaz vakitleri hizmetleri), meşru menfaat (güvenlik, kötüye kullanımın önlenmesi, hata tanılama) ve gerektiğinde açık rızanız (konum izni ve Google Drive erişim izni gibi) hukuki dayanaklarına dayanır.</li>
+        </ul>
+
+        <h2>9. Saklama, Silme ve Haklarınız</h2>
+        <ul>
+          <li>Yerel verileri uygulama içi Google çıkışı (e-posta, kullanıcı adı ve Firebase oturumu temizlenir), uygulama içi sıfırlama seçenekleri, Android ayarlarından uygulama verilerini silme veya uygulamayı kaldırma yoluyla silebilirsiniz. Google Drive yedeğinizi Google hesabınızın izin/veri yönetimi ayarlarından kaldırabilirsiniz.</li>
+          <li>Kişisel verilerinize erişme, düzeltme, silme, işlemeye itiraz etme ve ilgili mevzuat kapsamındaki diğer haklarınızı kullanmak için bizimle iletişime geçebilirsiniz. Yorumlar, lisans kayıtları ve hata raporlarına ilişkin talepleri makul süre içinde yanıtlarız; yasal olarak saklanması gereken veriler bu kapsamın dışındadır.</li>
+        </ul>
+
+        <h2>10. Güvenlik</h2>
+        <p>Lisans kodu cihazda EncryptedSharedPreferences ile şifrelenir. Hizmetlere yönelik ağ istekleri HTTPS üzerinden yapılır ve yetkisiz erişimi önlemek için makul teknik ve idari tedbirler uygulanır. Bununla birlikte internet üzerinden hiçbir iletim veya depolamanın tamamen güvenli olmadığını belirtiriz.</p>
+
+        <h2>11. Değişiklikler ve İletişim</h2>
+        <p>Bu politika güncellendiğinde "Son Güncelleme" tarihi değiştirilir ve güncel metin aynı adreste yayınlanır. Sorularınız ve talepleriniz için <a href="mailto:umudumsana61@gmail.com">umudumsana61@gmail.com</a> adresinden bize ulaşabilirsiniz. Geri bildirimlerinizi bekleriz. Kuran ile kalın.</p>
       </section>
 
       <section id="en" lang="en" dir="ltr" style="display:none">
         <h1>Quran Khatm &amp; Translation - Privacy Policy</h1>
-        <p class="guncelleme"><strong>Last updated:</strong> December 24, 2026</p>
+        <p class="guncelleme"><strong>Last updated:</strong> December 25, 2026</p>
 
-        <h2>1. Introduction</h2>
-        <p>At Quran Khatm &amp; Translation we care about our users' privacy and data security. Our app is currently in testing, free from commercial intent; it is <strong>free</strong> and <strong>ad-free</strong>. This policy explains what data our app collects and how it is used.</p>
+        <h2>1. Introduction and Controller</h2>
+        <p>This Privacy Policy explains what data is processed in the Hatim Meal app (Android), why it is processed, with whom it is shared, and your rights. The data controller is the developer, Abdulkadir Güner (Türkiye). The app is ad-free; your data is not used for advertising or sold. For questions, contact <a href="mailto:umudumsana61@gmail.com">umudumsana61@gmail.com</a>.</p>
 
-        <h2>2. Data Collected</h2>
+        <h2>2. Account, License and Support Data</h2>
         <ul>
-          <li><strong>Full Name and Email Address (Google Sign-In):</strong> With Google Sign-In, your full name and email address are stored on our servers solely to recognize users, issue warnings when necessary, and restrict or block access in cases of abuse.</li>
-        </ul>
-        <ul>
-          <li><strong>Location Data (Not Collected):</strong> Approximate location access is requested (only while the app is open) to accurately calculate prayer times for your region. This data is not sent to our servers and is not collected by us.</li>
-        </ul>
-
-        <h2>3. Local Data Stored on Device and Google Drive Backup</h2>
-        <p>In-app settings and preferences (font size, theme selection, last reading position) are stored solely in your device's local storage (SharedPreferences/Database). This information is not sent to our servers, not collected by us, and not shared with third parties.</p>
-        <p>Users may optionally back up their reading progress to their own Google Drive app folder (<code>appDataFolder</code>); this data is not stored on developer servers.</p>
-
-        <h2>4. Use and Processing of Data</h2>
-        <ul>
-          <li>Collected full names and email addresses are used only for user management, notifications/warnings, free access verification, and preventing abuse.</li>
-          <li>Your data is never shared with third parties, sold, or used for advertising.</li>
-          <li>The app is completely <strong>ad-free</strong> and does not require purchasing a paid license in the current version. An optional donation system may be introduced in the future when the app moves to production.</li>
-          <li><strong>Location:</strong> processed only on your device, momentarily, while prayer times are calculated. No background tracking, no server storage, no third-party transfer. You can revoke the permission anytime from device settings.</li>
+          <li><strong>Google account and Firebase Authentication:</strong> When you sign in with Google, your email address and Firebase user ID (UID) are obtained; the Google SDK may process basic account/profile information during sign-in. Your email is stored locally on your device to operate session and license features; Google and Firebase process data on their own infrastructure for authentication and session management.</li>
+          <li><strong>License verification and support:</strong> The email, name, surname and license code you enter on the license screen are sent to the developer's endpoint running on Google Apps Script for license verification, device transfer requests, payment notification and ban-status queries. The license code is kept encrypted on your device using EncryptedSharedPreferences; license status is read from Firebase Realtime Database. Name, surname and email in license/payment records are retained as necessary for this purpose and deleted periodically; you can contact us to request deletion.</li>
+          <li><strong>Local device data:</strong> App settings, font size/theme/language preferences, reading progress, favorites, memorization and prayer marks, points/analysis counters, downloaded audio files and caches are kept in SharedPreferences, files and local storage on your device. Your username (comment nickname) is also stored locally on the device and cleared when you sign out of your Google session. If Android auto backup is enabled, some local data may be included in Google/Android device backup except the encrypted license store and key; this backup is controlled by your device settings.</li>
         </ul>
 
-        <h2>5. Foreground Service</h2>
-        <p>The app uses a <code>mediaPlayback</code> foreground service to play Quran audio, so sound continues with the screen off and can be controlled from the notification panel. Notification permission is therefore required.</p>
+        <h2>3. Prayer Times and Location</h2>
+        <ul>
+          <li>To calculate prayer times, the city name (if you select a city) or approximate location coordinates (up to 6 decimal places, if you select device location) are sent to <code>api.aladhan.com</code> over HTTPS. AlAdhan is a third-party service and may process these requests under its own privacy policy.</li>
+          <li>Location permission is for approximate location (<code>ACCESS_COARSE_LOCATION</code>) only and is used only while the app is open; there is no background location tracking. Android Geocoder (Google Play services) on the device may be used to derive a city/district name. Location data is not stored on the developer's servers. You can revoke the permission at any time in device settings; you can keep using prayer times by selecting a city.</li>
+        </ul>
 
-        <h2>6. Data Security</h2>
-        <p>User data is stored sealed on secure servers (Google infrastructure) to prevent unauthorized access. The Google Drive backup feature operates directly through the hidden app folder (<code>appDataFolder</code>) in the user's own Google account.</p>
+        <h2>4. Comments, Likes and Reports</h2>
+        <ul>
+          <li>Users signed in with a Google account can post comments, leave likes and report comments through Firebase Realtime Database. Your comment is stored under <code>MesajYorumlari</code> with the comment text, the username (nickname) you set in the User Control Panel, your Firebase UID and a timestamp, and is visible to other people using the app. New comments do not use your email address as the author name. Comments posted by older app versions may contain an email address; you can ask us to remove such content.</li>
+          <li>Likes are stored under <code>MesajBegenileri</code> with your Firebase UID; reports are stored under <code>MesajSikayetleri</code> with the reporting user's UID and a timestamp. These records are used to operate the feature, moderate content and prevent abuse; comments may be removed by an administrator. You must set a valid username before commenting.</li>
+        </ul>
 
-        <h2>7. Data Retention and Deletion Request</h2>
-        <p>User full names, email addresses, and account status records are stored only while your account remains active, strictly for user management and security purposes.</p>
-        <p>Users may request permanent deletion of their account and all data stored on our servers at any time by sending an email with the subject <strong>"Data/Account Deletion Request"</strong> to <a href="mailto:gunerwithshop@gmail.com">gunerwithshop@gmail.com</a>. Requests are processed within 7 business days.</p>
+        <h2>5. Google Drive Backup (Optional)</h2>
+        <p>Only when you start it, the app writes a backup named <code>hatim_meal_yedek.json</code> to <code>appDataFolder</code> in your own Google Drive using the <code>drive.appdata</code> scope, or restores from it. The backup contains reading marks, memorization/prayer progress, favorites, analysis/points/counters and the last reading position; email address, username, license key and encrypted license data are not included. The file is stored by Google on Google Drive infrastructure and is not accessible to the developer. You can revoke access in your Google account permissions or delete the app's data.</p>
 
-        <h2>8. Contact</h2>
-        <p>For questions about this policy, email <a href="mailto:gunerwithshop@gmail.com">gunerwithshop@gmail.com</a>. Stay with the Quran.</p>
+        <h2>6. Crash and Performance Diagnostics (Sentry)</h2>
+        <p>The Sentry SDK is used to detect crashes and errors. Sentry may receive error messages, stack traces, device/app information (device model, OS version, app version), diagnostic tags such as language, hatim mode and selected reciter, recent user-interaction/performance traces, and technical logs. Screenshot and view-hierarchy capture are disabled in this version. Sentry processes data under its own privacy policy; this data is not used for advertising.</p>
+
+        <h2>7. Foreground Service (Audio Playback)</h2>
+        <p>The app uses a <code>mediaPlayback</code> foreground service to keep Quran audio playing with the screen off and to provide controls from the notification panel. Notification permission is required for this service; the service runs for audio playback and does not track location.</p>
+
+        <h2>8. Service Providers, Legal Bases and Sharing</h2>
+        <ul>
+          <li>Data is processed through service providers: Google (Firebase Authentication, Firebase Realtime Database, Google Sign-In, Google Play services, Google Apps Script and Google Drive), Sentry (crash diagnostics) and AlAdhan (prayer times). These providers may process data on their own infrastructure under their own privacy policies.</li>
+          <li>The app contains no advertising; Firebase Analytics is not used, and your data is not processed for advertising or sold. Data is shared with authorities only where required by law or in response to a lawful request from a competent authority.</li>
+          <li>Processing relies on performance of a contract (account, license, comments/likes and prayer-time features), legitimate interests (security, abuse prevention, crash diagnostics) and, where required, your consent (such as location permission and Google Drive access).</li>
+        </ul>
+
+        <h2>9. Retention, Deletion and Your Rights</h2>
+        <ul>
+          <li>You can delete local data by signing out of Google in the app (email, username and Firebase session are cleared), using in-app reset options, deleting app data in Android settings, or uninstalling the app. You can remove your Google Drive backup through your Google account's permissions/data management settings.</li>
+          <li>To exercise your rights to access, correct, delete or object to processing of your personal data, and any other rights under applicable law, contact us. We respond to requests about comments, license records and crash reports within a reasonable time; data we are legally required to retain is excepted.</li>
+        </ul>
+
+        <h2>10. Security</h2>
+        <p>The license code is encrypted on the device with EncryptedSharedPreferences. Network requests to the services use HTTPS, and reasonable technical and organizational measures are used to prevent unauthorized access. However, no transmission or storage over the internet is completely secure.</p>
+
+        <h2>11. Changes and Contact</h2>
+        <p>If this policy is updated, the "Last updated" date is changed and the current text is published at the same address. For questions and requests, email <a href="mailto:umudumsana61@gmail.com">umudumsana61@gmail.com</a>. Stay with the Quran.</p>
       </section>
 
       <section id="ar" lang="ar" dir="rtl" style="display:none">
-        <h1>ختم القرآن والترجمة - سياسة الخصوصية</h1>
-        <p class="guncelleme"><strong>آخر تحديث:</strong> ٢٤ ديسمبر ٢٠٢٦</p>
+        <h1>حتم مآل - سياسة الخصوصية</h1>
+        <p class="guncelleme"><strong>آخر تحديث:</strong> ٢٥ ديسمبر ٢٠٢٦</p>
 
-        <h2>١. مقدمة</h2>
-        <p>في ختم القرآن والترجمة نهتم بخصوصية مستخدمينا وأمان بياناتهم. التطبيق حاليًا في مرحلة الاختبار وبعيد عن الأغراض التجارية، وهو <strong>مجاني</strong> و<strong>خالٍ من الإعلانات</strong>. توضح هذه السياسة البيانات التي يجمعها تطبيقنا وكيفية استخدامها.</p>
+        <h2>١. مقدمة والمسؤول عن البيانات</h2>
+        <p>توضح سياسة الخصوصية هذه البيانات التي تُعالج في تطبيق حتم مآل (Android)، وأسباب معالجتها، ومن تُشارك معه، وحقوقك. المسؤول عن البيانات هو المطوّر عبد القادر غونر (تركيا). التطبيق خالٍ من الإعلانات؛ ولا تُستخدم بياناتك للإعلانات أو تُباع. للاستفسار تواصل عبر <a href="mailto:umudumsana61@gmail.com">umudumsana61@gmail.com</a>.</p>
 
-        <h2>٢. البيانات التي نجمعها</h2>
+        <h2>٢. بيانات الحساب والترخيص والدعم</h2>
         <ul>
-          <li><strong>الاسم الكامل والبريد الإلكتروني (تسجيل الدخول بحساب Google):</strong> عبر تسجيل الدخول بحساب Google يُحفظ اسمك الكامل وبريدك الإلكتروني على خوادمنا للتعرف على المستخدمين، وتوجيه التنبيهات عند الحاجة، وتقييد الوصول أو حظره في حالات إساءة الاستخدام.</li>
-        </ul>
-        <ul>
-          <li><strong>بيانات الموقع (لا يتم جمعها):</strong> يُطلب إذن الموقع التقريبي (أثناء فتح التطبيق فقط) لحساب أوقات الصلاة بدقة لمنطقتك. لا تُرسل هذه البيانات إلى خوادمنا ولا نقوم بجمعها.</li>
-        </ul>
-
-        <h2>٣. البيانات المحلية المحفوظة على الجهاز والنسخ الاحتياطي عبر Google Drive</h2>
-        <p>تُحفظ الإعدادات والتفضيلات داخل التطبيق (حجم الخط، السمة، آخر موضع قراءة) في التخزين المحلي على جهازك فقط (SharedPreferences/Database). لا تُرسل هذه البيانات إلى خوادمنا ولا نقوم بجمعها ولا مشاركتها مع أطراف ثالثة.</p>
-        <p>يمكن للمستخدم اختياريًا عمل نسخة احتياطية لبيانات التقدم في مساحة التطبيق الخاصة به على Google Drive (<code>appDataFolder</code>)؛ ولا تُحفظ هذه البيانات على خوادم المطوّر.</p>
-
-        <h2>٤. استخدام البيانات ومعالجتها</h2>
-        <ul>
-          <li>تُستخدم الأسماء الكاملة وعناوين البريد الإلكتروني المجمعة فقط لإدارة المستخدمين، والتنبيهات، والتحقق من الوصول المجاني، ومنع إساءة الاستخدام.</li>
-          <li>لا تُشارك بياناتك مع أطراف ثالثة ولا تُباع ولا تُستخدم للإعلانات.</li>
-          <li>التطبيق خالٍ تمامًا من الإعلانات ولا يتطلب شراء ترخيص مدفوع في الإصدار الحالي. وقد يُضاف نظام تبرع اختياري مستقبلًا عند إطلاق النسخة الرسمية.</li>
-          <li><strong>الموقع:</strong> تتم المعالجة على جهازك فقط وفي اللحظة أثناء حساب أوقات الصلاة. لا تتبع في الخلفية ولا حفظ على الخوادم ولا نقل لأطراف ثالثة. ويمكنك إلغاء الإذن من إعدادات الجهاز في أي وقت.</li>
+          <li><strong>حساب Google وFirebase Authentication:</strong> عند تسجيل الدخول بحساب Google يُحصل على بريدك الإلكتروني ومعرّف مستخدم Firebase (UID)؛ وقد يعالج Google SDK معلومات الحساب/الملف الأساسية أثناء تسجيل الدخول. يُحفظ البريد الإلكتروني محليًا على جهازك لتشغيل الجلسة وميزات الترخيص؛ وتعالج Google وFirebase البيانات على بنيتهما التحتية للمصادقة وإدارة الجلسة.</li>
+          <li><strong>التحقق من الترخيص والدعم:</strong> يُرسل البريد الإلكتروني والاسم واللقب ورمز الترخيص المُدخلة في شاشة الترخيص إلى نقطة نهاية المطوّر العاملة على Google Apps Script للتحقق من الترخيص وطلبات نقل الجهاز وإشعار الدفع والاستعلام عن حالة الحظر. يُحفظ رمز الترخيص مشفّرًا على الجهاز باستخدام EncryptedSharedPreferences؛ وتُقرأ حالة الترخيص من Firebase Realtime Database. يُحتفظ بالاسم واللقب والبريد في سجلات الترخيص/الدفع طالما لزم ذلك ويُحذف دوريًا؛ ويمكنك التواصل معنا لطلب الحذف.</li>
+          <li><strong>بيانات الجهاز المحلية:</strong> تُخزَّن إعدادات التطبيق وحجم الخط/السمة/اللغة وتقدم القراءة والمفضلات وعلامات الحفظ والصلاة وعدادات النقاط/التحليل وملفات الصوت المنزّلة والذاكرة المؤقتة في SharedPreferences والملفات والتخزين المحلي على جهازك. يُخزَّن اسم المستخدم (الاسم المستعار للتعليقات) محليًا أيضًا ويُمسح عند تسجيل الخروج من حساب Google. عند تفعيل النسخ الاحتياطي التلقائي في Android، قد تُدرج بعض البيانات المحلية في نسخة Google/Android الاحتياطية باستثناء مخزن الترخيص المشفّر ومفتاحه؛ وتُدار هذه النسخة عبر إعدادات جهازك.</li>
         </ul>
 
-        <h2>٥. خدمة المقدمة (Foreground Service)</h2>
-        <p>يستخدم التطبيق خدمة مقدمة من نوع <code>mediaPlayback</code> لتشغيل صوت القرآن، فيستمر الصوت عند إغلاق الشاشة ويمكن التحكم عبر لوحة الإشعارات. لذلك يلزم إذن الإشعارات.</p>
+        <h2>٣. مواقيت الصلاة والموقع</h2>
+        <ul>
+          <li>لحساب مواقيت الصلاة، يُرسل اسم المدينة (عند اختيار مدينة) أو إحداثيات الموقع التقريبي (بحد أقصى 6 منازل عشرية، عند اختيار موقع الجهاز) إلى <code>api.aladhan.com</code> عبر HTTPS. AlAdhan خدمة طرف ثالث وقد تعالج هذه الطلبات وفق سياستها الخاصة.</li>
+          <li>إذن الموقع مخصص للموقع التقريبي (<code>ACCESS_COARSE_LOCATION</code>) فقط ويُستخدم أثناء فتح التطبيق؛ لا يوجد تتبع للموقع في الخلفية. قد يُستخدم Android Geocoder (خدمات Google Play) على الجهاز لاستخراج اسم المدينة/المنطقة. لا تُحفظ بيانات الموقع على خوادم المطوّر. يمكنك إلغاء الإذن في أي وقت من إعدادات الجهاز؛ ويمكنك الاستمرار في استخدام المواقيت باختيار مدينة.</li>
+        </ul>
 
-        <h2>٦. أمان البيانات</h2>
-        <p>تُحفظ بيانات المستخدم مختومةً على خوادم آمنة (البنية التحتية لـ Google) لمنع الوصول غير المصرح به. وتعمل ميزة النسخ الاحتياطي عبر Google Drive مباشرةً من خلال مجلد التطبيق المخفي (<code>appDataFolder</code>) في حساب Google الخاص بالمستخدم.</p>
+        <h2>٤. التعليقات والإعجابات والبلاغات</h2>
+        <ul>
+          <li>يمكن للمستخدمين المسجّلين بحساب Google نشر التعليقات والإعجاب بها والبلاغ عنها عبر Firebase Realtime Database. يُحفظ تعليقك تحت <code>MesajYorumlari</code> مع نص التعليق واسم المستخدم الذي حدّدته في لوحة تحكم المستخدم ومعرّف Firebase UID والطابع الزمني، ويكون مرئيًا لمستخدمي التطبيق الآخرين. لا يُستخدم بريدك الإلكتروني كاسم كاتب في التعليقات الجديدة. قد تحتوي التعليقات المنشورة بإصدارات أقدم على بريد إلكتروني؛ ويمكنك طلب إزالتها.</li>
+          <li>تُحفظ الإعجابات تحت <code>MesajBegenileri</code> بمعرّف UID؛ وتُحفظ البلاغات تحت <code>MesajSikayetleri</code> بمعرّف UID للمبلّغ والطابع الزمني. تُستخدم هذه السجلات لتشغيل الميزة والإشراف على المحتوى ومنع إساءة الاستخدام؛ ويمكن للمشرف إزالة التعليقات. يجب تحديد اسم مستخدم صالح قبل التعليق.</li>
+        </ul>
 
-        <h2>٧. الاحتفاظ بالبيانات وطلب الحذف</h2>
-        <p>يتم الاحتفاظ بالاسم الكامل وعنوان البريد الإلكتروني وحالة الحساب طالما أن حسابك نشط، وذلك لأغراض إدارة المستخدمين وضمان الأمان فقط.</p>
-        <p>يمكن للمستخدمين في أي وقت طلب الحذف الدائم لحساباتهم وجميع بياناتهم المحفوظة على خوادمنا عن طريق إرسال بريد إلكتروني بعنوان <strong>"طلب حذف البيانات/الحساب"</strong> إلى <a href="mailto:gunerwithshop@gmail.com">gunerwithshop@gmail.com</a>. تتم معالجة الطلبات خلال ٧ أيام عمل كحد أقصى.</p>
+        <h2>٥. النسخ الاحتياطي على Google Drive (اختياري)</h2>
+        <p>فقط عندما تبدأ أنت العملية، يكتب التطبيق نسخة باسم <code>hatim_meal_yedek.json</code> في <code>appDataFolder</code> داخل Google Drive الخاص بحسابك باستخدام نطاق <code>drive.appdata</code>، أو يستعيدها منه. تحتوي النسخة على علامات القراءة وتقدم الحفظ/الصلاة والمفضلات والتحليل/النقاط/العدادات وآخر موضع قراءة؛ ولا تتضمن البريد الإلكتروني أو اسم المستخدم أو رمز الترخيص أو بيانات الترخيص المشفّرة. تُحفظ النسخة لدى Google على بنيتها التحتية ولا يستطيع المطوّر الوصول إليها. يمكنك إلغاء الوصول من أذونات حساب Google أو حذف بيانات التطبيق.</p>
 
-        <h2>٨. التواصل</h2>
-        <p>للاستفسار: <a href="mailto:gunerwithshop@gmail.com">gunerwithshop@gmail.com</a>. ابقَ مع القرآن.</p>
+        <h2>٦. تشخيص الأعطال والأداء (Sentry)</h2>
+        <p>تُستخدم مكتبة Sentry لتحديد الأعطال والأخطاء. قد تتلقى Sentry رسائل الخطأ وتتبعات المكدس ومعلومات الجهاز/التطبيق (طراز الجهاز وإصدار نظام التشغيل وإصدار التطبيق) ووسوم التشخيص مثل اللغة ووضع الختم والقارئ المحدد وآثار تفاعل المستخدم/الأداء الأخيرة والسجلات الفنية. تم تعطيل التقاط لقطات الشاشة والتسلسل الهرمي للواجهة في هذا الإصدار. تعالج Sentry البيانات وفق سياستها الخاصة؛ ولا تُستخدم هذه البيانات للإعلانات.</p>
+
+        <h2>٧. الخدمة في المقدمة (تشغيل الصوت)</h2>
+        <p>يستخدم التطبيق خدمة مقدمة من نوع <code>mediaPlayback</code> لمتابعة تشغيل صوت القرآن مع إغلاق الشاشة وتوفير عناصر التحكم من لوحة الإشعارات. يلزم إذن الإشعارات لهذه الخدمة؛ وتعمل الخدمة لتشغيل الصوت ولا تتبع الموقع.</p>
+
+        <h2>٨. مزوّدو الخدمة والأسس القانونية والمشاركة</h2>
+        <ul>
+          <li>تُعالج البيانات عبر مزوّدي خدمة: Google (Firebase Authentication وFirebase Realtime Database وتسجيل الدخول بحساب Google وخدمات Google Play وGoogle Apps Script وGoogle Drive)، وSentry (تشخيص الأعطال)، وAlAdhan (مواقيت الصلاة). وقد يعالج هؤلاء المزوّدون البيانات على بنيتهم التحتية وفق سياساتهم الخاصة.</li>
+          <li>لا يحتوي التطبيق على إعلانات؛ ولا تُستخدم Firebase Analytics، ولا تُعالج بياناتك للإعلانات أو تُباع. ولا تُشارك البيانات مع الجهات إلا عند الاقتضاء القانوني أو بناءً على طلب مشروع من جهة مختصة.</li>
+          <li>تعتمد المعالجة على تنفيذ العقد (الحساب والترخيص والتعليقات/الإعجابات ومواقيت الصلاة)، والمصالح المشروعة (الأمان ومنع إساءة الاستخدام وتشخيص الأعطال)، وعند اللزوم على موافقتك الصريحة (إذن الموقع والوصول إلى Google Drive).</li>
+        </ul>
+
+        <h2>٩. الاحتفاظ والحذف وحقوقك</h2>
+        <ul>
+          <li>يمكنك حذف البيانات المحلية عبر تسجيل الخروج من Google داخل التطبيق (يُمسح البريد الإلكتروني واسم المستخدم وجلسة Firebase)، أو خيارات إعادة الضبط داخل التطبيق، أو حذف بيانات التطبيق من إعدادات Android، أو إزالة التطبيق. ويمكنك إزالة نسخة Google Drive من أذونات حساب Google وإعدادات إدارة البيانات.</li>
+          <li>لممارسة حقوقك في الوصول إلى بياناتك الشخصية أو تصحيحها أو حذفها أو الاعتراض على معالجتها وأي حقوق أخرى بموجب القانون المعمول به، تواصل معنا. نرد على الطلبات المتعلقة بالتعليقات وسجلات الترخيص وتقارير الأعطال خلال مدة معقولة؛ وتُستثنى البيانات التي يلزم الاحتفاظ بها قانونًا.</li>
+        </ul>
+
+        <h2>١٠. الأمان</h2>
+        <p>يُشفَّر رمز الترخيص على الجهاز باستخدام EncryptedSharedPreferences. تُستخدم طلبات HTTPS للتواصل مع الخدمات، وتُطبَّق تدابير تقنية وتنظيمية معقولة لمنع الوصول غير المصرح به. ومع ذلك، لا يوجد نقل أو تخزين عبر الإنترنت آمن بنسبة ١٠٠٪.</p>
+
+        <h2>١١. التغييرات والتواصل</h2>
+        <p>عند تحديث هذه السياسة يتغير تاريخ «آخر تحديث» ويُنشر النص الحالي على العنوان نفسه. للاستفسارات والطلبات راسلنا على <a href="mailto:umudumsana61@gmail.com">umudumsana61@gmail.com</a>. ابقَ مع القرآن.</p>
       </section>
     </div>
   </main>
@@ -260,7 +303,7 @@
   <footer>
     <div class="satir">
       <a href="index.html" id="altMarka">Hatim Meal</a>
-      <a href="mailto:gunerwithshop@gmail.com">gunerwithshop@gmail.com</a>
+      <a href="mailto:umudumsana61@gmail.com">umudumsana61@gmail.com</a>
     </div>
     <div class="alt-bilgi">
       <p class="ayet-vurgu" data-dil="tr">OKU YARADAN RABBİNİN ADIYLA / ALAK SURESİ - AYET: 1</p>
@@ -273,13 +316,14 @@
   </footer>
 
   <script>
-    const MARKA = { tr: "Hatim Meal", en: "Quran Khatm & Translation", ar: "ختم القرآن والترجمة" };
+    // Uygulama adı ve sayfa başlığı dile göre gösterilir.
+    const MARKA = { tr: "Kuran Hatim Meal", en: "Quran Khatm & Translation", ar: "ختم القرآن والترجمة" };
     const HERO = { tr: "Gizlilik Politikası", en: "Privacy Policy", ar: "سياسة الخصوصية" };
     const NAV = { tr: "Ana Sayfa", en: "Home", ar: "الرئيسية" };
     const HERO_ALT = {
-      tr: "Hesap, güvenlik ve okuma verileriniz hakkında",
-      en: "About your account, security and reading data",
-      ar: "حول حسابك والأمان وبيانات القراءة"
+      tr: "Hesap, lisans ve okuma verileriniz hakkında",
+      en: "About your account, license and reading data",
+      ar: "حول حسابك وترخيصك وبيانات القراءة"
     };
 
     function dilSec(kod) {
